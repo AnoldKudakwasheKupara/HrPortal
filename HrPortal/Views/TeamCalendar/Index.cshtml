@@ -1,0 +1,161 @@
+@model HrPortal.Controllers.TeamCalendarModel
+
+@{
+    ViewData["Title"] = "Team Calendar";
+
+    var month = Model.Month;
+    var daysIn = DateTime.DaysInMonth(month.Year, month.Month);
+    var prev = month.AddMonths(-1);
+    var next = month.AddMonths(1);
+    var today = DateTime.Today;
+    var names = Model.People.ToDictionary(p => p.Id, p => p.Name);
+    var withLeave = Model.People.Where(p => Model.Leave.Any(l => l.EmployeeId == p.Id)).ToList();
+
+    bool Off(DateTime day) => day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday || Model.Holidays.Contains(day);
+
+    string Span(DateTime start, DateTime end) =>
+        start == end ? start.ToString("ddd d MMM")
+        : start.Month == end.Month ? $"{start.Day}–{end:d MMM}"
+        : $"{start:d MMM} – {end:d MMM}";
+}
+
+<div class="container-fluid">
+
+    <div class="page-head">
+        <div>
+            <h2>Team Calendar</h2>
+            <p>
+                @(Model.WholeCompany
+                    ? "Who is away, across the company. Leave still waiting for a decision is shown striped."
+                    : "Who is away in your department. Only approved leave is shown, apart from your own and your team's.")
+            </p>
+        </div>
+    </div>
+
+    <div class="cal-toolbar">
+
+        <div class="cal-month">
+            <a class="btn btn-outline-secondary" asp-route-year="@prev.Year" asp-route-month="@prev.Month" asp-route-department="@Model.DepartmentId" aria-label="Previous month">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </a>
+            <h3>@month.ToString("MMMM yyyy")</h3>
+            <a class="btn btn-outline-secondary" asp-route-year="@next.Year" asp-route-month="@next.Month" asp-route-department="@Model.DepartmentId" aria-label="Next month">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </a>
+            @if (month.Year != today.Year || month.Month != today.Month)
+            {
+                <a class="btn btn-link" asp-route-department="@Model.DepartmentId">This month</a>
+            }
+        </div>
+
+        @if (Model.WholeCompany && Model.Departments.Any())
+        {
+            <form method="get" class="cal-filter" data-auto-submit>
+                <input type="hidden" name="year" value="@month.Year" />
+                <input type="hidden" name="month" value="@month.Month" />
+                <label for="department" class="visually-hidden">Department</label>
+                <select id="department" name="department" class="form-select" onchange="this.form.submit()">
+                    <option value="">All departments</option>
+                    @foreach (var d in Model.Departments)
+                    {
+                        <option value="@d.Id" selected="@(d.Id == Model.DepartmentId)">@d.Name</option>
+                    }
+                </select>
+            </form>
+        }
+
+    </div>
+
+    <section class="panel-card mb-3 cal-grid-card">
+
+        <div class="table-responsive" data-no-stack>
+
+            <table class="cal-grid">
+
+                <thead>
+                    <tr>
+                        <th scope="col" class="cal-name">Person</th>
+                        @for (var d = 1; d <= daysIn; d++)
+                        {
+                            var day = new DateTime(month.Year, month.Month, d);
+                            <th scope="col" class="@(Off(day) ? "is-off" : "") @(day == today ? "is-today" : "")">
+                                <span>@day.ToString("ddd")[0]</span>@d
+                            </th>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var person in Model.People)
+                    {
+                        var theirs = Model.Leave.Where(l => l.EmployeeId == person.Id).ToList();
+
+                        <tr class="@(person.IsMe ? "is-me" : "")">
+                            <th scope="row" class="cal-name">@person.Name</th>
+                            @for (var d = 1; d <= daysIn; d++)
+                            {
+                                var day = new DateTime(month.Year, month.Month, d);
+                                var away = theirs.FirstOrDefault(l => l.Start <= day && l.End >= day);
+                                var css = away == null ? "" : away.Pending ? "is-away is-pending" : "is-away";
+
+                                <td class="@(Off(day) ? "is-off" : "") @css @(day == today ? "is-today" : "")"
+                                    title="@(away == null ? null : person.Name + (away.Pending ? ", waiting for a decision" : ", away"))"></td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="cal-key">
+            <span><i class="cal-swatch is-away"></i> Away</span>
+            <span><i class="cal-swatch is-away is-pending"></i> Waiting for a decision</span>
+            <span><i class="cal-swatch is-off"></i> Weekend or public holiday</span>
+        </div>
+
+    </section>
+
+    <section class="panel-card mb-3">
+
+        <h3 class="panel-head">
+            <i class="fas fa-list" aria-hidden="true"></i> Away in @month.ToString("MMMM")
+            <span class="tab-count">@withLeave.Count</span>
+        </h3>
+
+        @if (!Model.Leave.Any())
+        {
+            <div class="list-empty mb-0">
+                <i class="fas fa-umbrella-beach" aria-hidden="true"></i>
+                <p>Nobody is away this month.</p>
+            </div>
+        }
+        else
+        {
+            <ul class="cal-agenda">
+                @foreach (var leave in Model.Leave)
+                {
+                    <li class="@(leave.Pending ? "is-pending" : "")">
+                        <span class="cal-agenda-dates">@Span(leave.Start, leave.End)</span>
+                        <span class="cal-agenda-name">
+                            @if (leave.RequestId != null)
+                            {
+                                <a asp-controller="MyLeave" asp-action="Details" asp-route-id="@leave.RequestId">You</a>
+                            }
+                            else
+                            {
+                                @names[leave.EmployeeId]
+                            }
+                        </span>
+                        <span class="cal-agenda-days">
+                            @leave.Days.ToString("0.##") day@(leave.Days == 1 ? "" : "s")@(leave.Pending ? ", waiting" : "")
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+
+    </section>
+
+</div>
