@@ -67,12 +67,26 @@ builder.Services
         options.Lockout.AllowedForNewUsers = true;
 
         options.SignIn.RequireConfirmedAccount = true;
+
+        options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultUI()
     .AddDefaultTokenProviders()
     .AddSignInManager<EmployeeSignInManager>()
     .AddClaimsPrincipalFactory<ApplicationUserClaimsPrincipalFactory>();
+
+builder.Services.Configure<IdentityPasskeyOptions>(options =>
+{
+    options.ValidateOrigin = context =>
+    {
+        var request = context.HttpContext.Request;
+
+        return ValueTask.FromResult(
+            !context.CrossOrigin &&
+            string.Equals(context.Origin, $"{request.Scheme}://{request.Host}", StringComparison.OrdinalIgnoreCase));
+    };
+});
 
 builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 {

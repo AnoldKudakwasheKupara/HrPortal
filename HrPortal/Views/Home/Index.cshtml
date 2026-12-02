@@ -1,5 +1,6 @@
 @using HrPortal.Entities
 @model HrPortal.ViewModels.DashboardViewModel
+@inject Microsoft.AspNetCore.Identity.UserManager<HrPortal.Data.ApplicationUser> Users
 @{
     ViewData["Title"] = "Dashboard";
 
@@ -224,6 +225,19 @@
         <button type="button" class="btn btn-sm btn-gold" data-install-now>Install</button>
         <button type="button" class="btn-close" data-install-dismiss aria-label="Not now"></button>
     </div>
+
+    @if (await Users.GetUserAsync(User) is { } signedIn && (await Users.GetPasskeysAsync(signedIn)).Count == 0)
+    {
+        <div class="install-banner" data-passkey-banner hidden>
+            <i class="fas fa-fingerprint" aria-hidden="true"></i>
+            <div>
+                <strong>Sign in with your fingerprint or face</strong>
+                <span>Skip typing your password on this phone next time.</span>
+            </div>
+            <a class="btn btn-sm btn-gold" asp-area="Identity" asp-page="/Account/Manage/Passkeys">Set up</a>
+            <button type="button" class="btn-close" data-passkey-dismiss aria-label="Not now"></button>
+        </div>
+    }
 
     <div class="dash-masthead">
         <div>

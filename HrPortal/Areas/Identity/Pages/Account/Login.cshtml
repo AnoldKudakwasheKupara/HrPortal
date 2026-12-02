@@ -118,6 +118,22 @@
 
 </form>
 
+<form id="passkey-sign-in" method="post" asp-page-handler="Passkey" asp-route-returnUrl="@Model.ReturnUrl" hidden>
+
+    <div class="auth-or"><span>or</span></div>
+
+    <input type="hidden" name="credential" />
+
+    <button type="button" class="btn btn-outline-primary w-100 justify-content-center" data-passkey-sign-in
+            data-options-url="@Url.Page("./Login", "PasskeyOptions")">
+        <i class="fas fa-fingerprint" aria-hidden="true"></i>
+        Sign in with fingerprint or face
+    </button>
+
+    <p class="text-danger small mt-2 mb-0" data-passkey-error role="alert" hidden></p>
+
+</form>
+
 <p class="auth-privacy">
     <a asp-area=""
        asp-controller="Home"
@@ -129,4 +145,5 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/password-reveal.js" asp-append-version="true"></script>
+    <script src="~/js/passkeys.js" asp-append-version="true"></script>
 }

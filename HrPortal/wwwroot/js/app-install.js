@@ -83,9 +83,29 @@
         });
     }
 
+    function passkeyPrompt() {
+        var banner = document.querySelector("[data-passkey-banner]");
+        var KEY = "passkey-banner-dismissed";
+        var gone = false;
+
+        if (!banner) {
+            return;
+        }
+
+        try { gone = window.localStorage.getItem(KEY) === "1"; } catch (ignored) { gone = false; }
+
+        banner.hidden = gone || !onPhone() || !window.PublicKeyCredential;
+
+        banner.querySelector("[data-passkey-dismiss]").addEventListener("click", function () {
+            try { window.localStorage.setItem(KEY, "1"); } catch (ignored) { gone = true; }
+            banner.hidden = true;
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         show(!installed() && onIphone());
         badge();
+        passkeyPrompt();
 
         document.querySelectorAll("[data-install-app], [data-install-now]").forEach(function (button) {
             button.addEventListener("click", install);

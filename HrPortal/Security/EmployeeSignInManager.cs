@@ -78,6 +78,37 @@ namespace HrPortal.Security
                 bypassTwoFactor);
         }
 
+        /// <summary>
+        /// Signs somebody in with a passkey, the fingerprint, face or
+        /// phone lock they set up on My account. It goes through the
+        /// same checks as a password: an inactive record, a locked
+        /// account or a portal they do not work for still turns them
+        /// away. The passkey stands in for both password and second
+        /// step, as it is something they have and are at once.
+        /// </summary>
+        public async Task<SignInResult> SignInWithPasskeyAsync(string credentialJson)
+        {
+            RefusedHomeCompany = null;
+
+            var assertion = await PerformPasskeyAssertionAsync(credentialJson);
+
+            if (!assertion.Succeeded)
+            {
+                Logger.LogWarning("A passkey sign-in failed: {Reason}", assertion.Failure?.Message);
+                return SignInResult.Failed;
+            }
+
+            var user = assertion.User;
+            var refused = await PreSignInCheck(user);
+
+            if (refused != null)
+                return refused;
+
+            await UserManager.AddOrUpdatePasskeyAsync(user, assertion.Passkey);
+
+            return await SignInOrTwoFactorAsync(user, isPersistent: false, bypassTwoFactor: true);
+        }
+
         private async Task<Company?> HomeCompanyIfNotHereAsync(ApplicationUser user)
         {
             if (await UserManager.IsInRoleAsync(user, Roles.Administrator))

@@ -1,0 +1,120 @@
+@page
+@model PasskeysModel
+@{
+    ViewData["Title"] = "Fingerprint or face sign-in";
+    ViewData["ActivePage"] = "Passkeys";
+}
+
+<div class="container-fluid">
+
+    <div class="page-head-simple">
+
+        <h2>Fingerprint or face sign-in</h2>
+
+        <p class="text-muted">
+            Sign in without typing your password, using the fingerprint, face or screen lock of your phone or
+            computer. This is called a passkey. Your fingerprint or face never leaves the device.
+        </p>
+
+    </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <div class="row g-3">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm mb-3">
+
+                <div class="card-header">Set it up on this device</div>
+
+                <div class="card-body">
+
+                    <form method="post" asp-page-handler="Add" id="passkey-add" data-passkey-add
+                          data-options-url="@Url.Page("./Passkeys", "Options")">
+
+                        <input type="hidden" name="credential" />
+
+                        <div class="mb-3">
+                            <label for="passkey-name" class="form-label">Name it so you know which device it is</label>
+                            <input id="passkey-name" name="name" class="form-control" maxlength="60"
+                                   placeholder="For example, My Samsung phone" />
+                        </div>
+
+                        <button type="button" class="btn btn-gold" data-passkey-create>
+                            <i class="fas fa-fingerprint" aria-hidden="true"></i> Set up on this device
+                        </button>
+
+                        <p class="text-danger small mt-2 mb-0" data-passkey-error role="alert" hidden></p>
+
+                        <p class="text-muted small mt-3 mb-0">
+                            Your phone or computer asks for your fingerprint, face or PIN to confirm. Set it up on each
+                            device you use, and on each company's portal you sign in to.
+                        </p>
+
+                    </form>
+
+                    <p class="text-muted mb-0" data-passkey-unsupported hidden>
+                        This browser cannot use passkeys. Try Chrome, Safari or Edge, kept up to date.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">Your passkeys</div>
+
+                <div class="card-body">
+
+                    @if (!Model.Passkeys.Any())
+                    {
+                        <p class="text-muted mb-0">None yet. You sign in with your password.</p>
+                    }
+                    else
+                    {
+                        <div class="d-grid gap-2">
+                            @foreach (var passkey in Model.Passkeys)
+                            {
+                                <div class="doc-row">
+
+                                    <span class="doc-icon" aria-hidden="true"><i class="fas fa-fingerprint"></i></span>
+
+                                    <div class="doc-info">
+                                        <div class="doc-name text-break">@passkey.Name</div>
+                                        <div class="doc-meta">Set up @passkey.CreatedAt.ToLocalTime().ToString("d MMM yyyy")</div>
+                                    </div>
+
+                                    <form method="post" asp-page-handler="Remove" class="d-inline"
+                                          data-confirm="Stop using @passkey.Name to sign in?"
+                                          onsubmit="return confirm(this.dataset.confirm);">
+                                        <input type="hidden" name="id" value="@PasskeysModel.IdOf(passkey)" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Remove @passkey.Name</span>
+                                        </button>
+                                    </form>
+
+                                </div>
+                            }
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/passkeys.js" asp-append-version="true"></script>
+}

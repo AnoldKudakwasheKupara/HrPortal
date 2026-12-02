@@ -69,6 +69,45 @@ public class LoginModel : PageModel
         ReturnUrl = returnUrl;
     }
 
+    /// <summary>What the phone needs to ask for a passkey. Nothing in it names anybody.</summary>
+    public async Task<IActionResult> OnPostPasskeyOptionsAsync()
+    {
+        return Content(await _signInManager.MakePasskeyRequestOptionsAsync(null!), "application/json");
+    }
+
+    public async Task<IActionResult> OnPostPasskeyAsync(string? credential, string? returnUrl = null)
+    {
+        returnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Content("~/");
+        ModelState.Clear();
+
+        if (string.IsNullOrWhiteSpace(credential) || credential.Length > 16_000 ||
+            _signInManager is not EmployeeSignInManager signIn)
+        {
+            ModelState.AddModelError(string.Empty, "That passkey could not be read. Sign in with your password instead.");
+            return Page();
+        }
+
+        var result = await signIn.SignInWithPasskeyAsync(credential);
+
+        if (result.Succeeded)
+        {
+            _logger.LogInformation("User logged in with a passkey.");
+            return LocalRedirect(returnUrl);
+        }
+
+        if (result.IsLockedOut)
+            return RedirectToPage("./Lockout");
+
+        ModelState.AddModelError(
+            string.Empty,
+            signIn.RefusedHomeCompany is { } home && home.Key != Brand.Current.Key
+                ? $"Your account is not set up for {Brand.Current.PortalName}. " +
+                  $"Please sign in through {CompanyService.PortalOf(home)} instead."
+                : "That passkey was not accepted here. Sign in with your password, then set one up again on My account.");
+
+        return Page();
+    }
+
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
         returnUrl ??= Url.Content("~/");

@@ -121,6 +121,21 @@ namespace HrPortal.DbContexts
             }
         }
 
+        /// <summary>
+        /// Passkeys need the newer Identity schema, which would also
+        /// shorten five existing columns. The database already holds
+        /// values in them, so they keep the length they were made with
+        /// and only the passkey table is added.
+        /// </summary>
+        private static void KeepIdentityColumnsAsTheyWere(ModelBuilder builder)
+        {
+            builder.Entity<IdentityUserToken<int>>().Property(t => t.LoginProvider).Metadata.SetMaxLength(null);
+            builder.Entity<IdentityUserToken<int>>().Property(t => t.Name).Metadata.SetMaxLength(null);
+            builder.Entity<IdentityUserLogin<int>>().Property(l => l.LoginProvider).Metadata.SetMaxLength(null);
+            builder.Entity<IdentityUserLogin<int>>().Property(l => l.ProviderKey).Metadata.SetMaxLength(null);
+            builder.Entity<ApplicationUser>().Property(u => u.PhoneNumber).Metadata.SetMaxLength(null);
+        }
+
         /// <summary>Keeps a set of answers together in one column.</summary>
         private static void AsJson<T>(PropertyBuilder<T> property)
             where T : class, new()
@@ -213,6 +228,8 @@ namespace HrPortal.DbContexts
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            KeepIdentityColumnsAsTheyWere(builder);
 
             builder.Entity<Employee>(entity =>
             {

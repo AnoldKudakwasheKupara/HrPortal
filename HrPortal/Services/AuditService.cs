@@ -37,6 +37,8 @@ namespace HrPortal.Services
         public const string ProviderFormCompleted = "Provider Form Completed";
         public const string ProviderFormReturned = "Provider Form Returned";
         public const string ProviderFormSent = "Provider Form Sent";
+        public const string PasskeyAdded = "Passkey Added";
+        public const string PasskeyRemoved = "Passkey Removed";
         public const string PersonalDetailsViewed = "Personal Details Viewed";
         public const string BackupDownloaded = "Backup Downloaded";
         public const string VaultOpened = "Vault Opened";
