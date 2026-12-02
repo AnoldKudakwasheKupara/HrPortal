@@ -3,6 +3,12 @@
 
 @{
     var stage = ViewBag.Stage as string ?? "HR";
+    var approveAction = stage switch
+    {
+        "Supervisor" => "SupervisorApprove",
+        "MD" => "MdApprove",
+        _ => "HrApprove"
+    };
     var all = Model.ToList();
     var paged = PagedList.Of(all, PagedList.PageFrom(Context.Request));
     var today = DateTime.Today;
@@ -111,8 +117,15 @@
                                 <td class="text-nowrap">@request.SubmittedAt.ToLocalTime().ToString("d MMM yyyy")</td>
                                 <td>
                                     <div class="table-actions justify-content-end">
-                                        <a class="btn btn-sm btn-gold text-nowrap" asp-action="Details" asp-route-id="@request.Id">
-                                            <i class="fas fa-gavel" aria-hidden="true"></i> Review
+                                        <form asp-action="@approveAction" asp-route-id="@request.Id" method="post" class="d-inline"
+                                              data-confirm="Approve the leave of @request.Employee.FirstName @request.Employee.LastName, @request.NumberOfDays.ToString("0.##") day(s)?"
+                                              onsubmit="return confirm(this.dataset.confirm);">
+                                            <button type="submit" class="btn btn-sm btn-gold text-nowrap">
+                                                <i class="fas fa-check" aria-hidden="true"></i> Approve
+                                            </button>
+                                        </form>
+                                        <a class="btn btn-sm btn-outline-secondary text-nowrap" asp-action="Details" asp-route-id="@request.Id">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> Open
                                         </a>
                                     </div>
                                 </td>

@@ -53,6 +53,16 @@
 
     <partial name="_QueueStats" model="stats" />
 
+    @{
+        ViewData["ApproveAction"] = ViewBag.Queue?.ToString() switch
+        {
+            "Supervisor" => "SupervisorApprove",
+            "Hr" => "HrApprove",
+            "Md" => "Approve",
+            _ => null
+        };
+    }
+
     <partial name="_CourseApplicationTable" model="Model" />
 
 </div>

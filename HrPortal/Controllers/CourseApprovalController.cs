@@ -534,7 +534,9 @@ namespace HrPortal.Controllers
                     break;
             }
 
-            return RedirectToAction(nameof(Details), new { id });
+            return Request.HasFormContentType && Request.Form["from"] == "list"
+                ? RedirectToAction(nameof(Index))
+                : RedirectToAction(nameof(Details), new { id });
         }
 
         private async Task<CourseApplication?> LoadAsync(int id)

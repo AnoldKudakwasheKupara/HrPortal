@@ -6,6 +6,7 @@
     var paged = PagedList.Of(Model, PagedList.PageFrom(Context.Request));
     var title = ViewData["ListTitle"] as string ?? "Waiting for You";
     var decided = ViewData["ListDecided"] as bool? == true;
+    var approve = decided ? null : ViewData["ApproveAction"] as string;
 }
 
 <section class="panel-card mb-4">
@@ -61,6 +62,20 @@
                                     {
                                         <a class="btn btn-sm btn-outline-secondary text-nowrap" asp-action="Details" asp-route-id="@application.Id">
                                             <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    }
+                                    else if (approve != null)
+                                    {
+                                        <form asp-action="@approve" asp-route-id="@application.Id" method="post" class="d-inline"
+                                              data-confirm="Approve the course application of @application.Employee.FirstName @application.Employee.LastName?"
+                                              onsubmit="return confirm(this.dataset.confirm);">
+                                            <input type="hidden" name="from" value="list" />
+                                            <button type="submit" class="btn btn-sm btn-gold text-nowrap">
+                                                <i class="fas fa-check" aria-hidden="true"></i> Approve
+                                            </button>
+                                        </form>
+                                        <a class="btn btn-sm btn-outline-secondary text-nowrap" asp-action="Details" asp-route-id="@application.Id">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> Open
                                         </a>
                                     }
                                     else
