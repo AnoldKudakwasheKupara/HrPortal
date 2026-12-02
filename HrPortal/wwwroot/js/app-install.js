@@ -12,7 +12,11 @@
         var ua = window.navigator.userAgent;
         var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
 
-        return (/iPhone|iPad|iPod/.test(ua) || ipad) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+        return /iPhone|iPad|iPod/.test(ua) || ipad;
+    }
+
+    function onPhone() {
+        return window.matchMedia("(pointer: coarse)").matches;
     }
 
     function dismissed() {
@@ -25,7 +29,7 @@
         });
 
         document.querySelectorAll("[data-install-banner]").forEach(function (banner) {
-            banner.hidden = !canInstall || dismissed();
+            banner.hidden = !canInstall || dismissed() || !onPhone();
         });
     }
 
