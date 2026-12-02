@@ -204,6 +204,10 @@ builder.Services.AddScoped<ReportsOverviewService>();
 builder.Services.AddScoped<LeaveWorkflowService>();
 builder.Services.AddScoped<LoanWorkflowService>();
 builder.Services.AddScoped<HrPortal.Services.ProviderForms.ProviderFormService>();
+builder.Services.AddScoped<HrPortal.Services.Push.PushKeys>();
+builder.Services.AddScoped<HrPortal.Services.Push.PushSender>();
+builder.Services.AddHttpClient(HrPortal.Services.Push.PushSender.ClientName, client =>
+    client.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddScoped<CourseApplicationWorkflowService>();
 builder.Services.AddScoped<RecordScope>();
 builder.Services.AddScoped<WeeklyReportBuilder>();

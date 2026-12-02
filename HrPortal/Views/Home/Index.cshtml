@@ -226,6 +226,8 @@
         <button type="button" class="btn-close" data-install-dismiss aria-label="Not now"></button>
     </div>
 
+    <partial name="_PushToggle" model="true" />
+
     @if (await Users.GetUserAsync(User) is { } signedIn && (await Users.GetPasskeysAsync(signedIn)).Count == 0)
     {
         <div class="install-banner" data-passkey-banner hidden>

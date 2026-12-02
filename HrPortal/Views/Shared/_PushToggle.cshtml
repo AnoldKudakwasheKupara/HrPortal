@@ -1,0 +1,47 @@
+@model bool
+
+@{
+    var asBanner = Model;
+}
+
+<div class="@(asBanner ? "install-banner" : "card shadow-sm mb-3")" data-push hidden
+     data-banner="@(asBanner ? "true" : "false")"
+     data-key-url="@Url.Action("Key", "Push")"
+     data-subscribe-url="@Url.Action("Subscribe", "Push")"
+     data-unsubscribe-url="@Url.Action("Unsubscribe", "Push")">
+
+    @Html.AntiForgeryToken()
+
+    @if (asBanner)
+    {
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <div>
+            <strong>Get notified on this phone</strong>
+            <span>Know straight away when leave is approved or something needs you.</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold" data-push-on>Turn on</button>
+        <button type="button" class="btn-close" data-push-dismiss aria-label="Not now"></button>
+    }
+    else
+    {
+        <div class="card-body d-flex flex-wrap align-items-center gap-3">
+
+            <i class="fas fa-mobile-screen-button fa-lg text-muted" aria-hidden="true"></i>
+
+            <div class="flex-grow-1">
+                <strong>Notifications on this device</strong>
+                <div class="small text-muted" data-push-status>Checking...</div>
+            </div>
+
+            <button type="button" class="btn btn-gold" data-push-on hidden>
+                <i class="fas fa-bell" aria-hidden="true"></i> Turn on
+            </button>
+
+            <button type="button" class="btn btn-outline-secondary" data-push-off hidden>
+                <i class="fas fa-bell-slash" aria-hidden="true"></i> Turn off
+            </button>
+
+        </div>
+    }
+
+</div>

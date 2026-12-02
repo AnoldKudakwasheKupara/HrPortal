@@ -32,6 +32,21 @@ namespace HrPortal.Controllers
             };
         }
 
+        /// <summary>The company's app icon, for notifications, which cannot tell which company they are for.</summary>
+        [HttpGet("/app-icon.png")]
+        public IActionResult Icon()
+        {
+            var path = Path.Combine(_environment.WebRootPath ?? string.Empty, "brands", Brand.Current.Key, "app-192.png");
+
+            if (!System.IO.File.Exists(path))
+                return NotFound();
+
+            Response.Headers.CacheControl = "public, max-age=86400";
+            Response.Headers.Vary = "Host";
+
+            return PhysicalFile(path, "image/png");
+        }
+
         /// <summary>
         /// Kept by the phone when the app is installed and shown in place
         /// of a page that cannot be reached. It carries its own icon and

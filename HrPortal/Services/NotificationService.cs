@@ -15,6 +15,8 @@ namespace HrPortal.Services
 
         private readonly List<PendingEmail> _pending = new();
 
+        private readonly List<Push.PushItem> _pendingPush = new();
+
         public NotificationService(
             ApplicationDbContext context,
             IServiceScopeFactory scopeFactory,
@@ -62,6 +64,8 @@ namespace HrPortal.Services
 
             if (email is EmailKind kind)
                 _pending.Add(new PendingEmail(employeeId, title, message, link, kind, company));
+
+            _pendingPush.Add(new Push.PushItem(employeeId, title, message, link, company));
         }
 
         /// <summary>
@@ -92,6 +96,14 @@ namespace HrPortal.Services
 
         private void OnSavedChanges(object? sender, SavedChangesEventArgs e)
         {
+            if (_pendingPush.Count > 0)
+            {
+                var pushes = _pendingPush.ToList();
+                _pendingPush.Clear();
+
+                _ = PushAsync(pushes);
+            }
+
             if (_pending.Count == 0)
                 return;
 
@@ -204,6 +216,27 @@ namespace HrPortal.Services
                     ex,
                     "Could not deliver {Count} notification(s).",
                     batch.Count);
+            }
+        }
+
+        /// <summary>
+        /// Puts the notifications on the phones of anybody who turned
+        /// them on. A phone that cannot be reached does not hold up the
+        /// page, and the bell still has every notification.
+        /// </summary>
+        private async Task PushAsync(List<Push.PushItem> batch)
+        {
+            try
+            {
+                using var scope = _scopeFactory.CreateScope();
+
+                await scope.ServiceProvider
+                    .GetRequiredService<Push.PushSender>()
+                    .SendAsync(batch);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Could not put {Count} notification(s) on phones.", batch.Count);
             }
         }
 

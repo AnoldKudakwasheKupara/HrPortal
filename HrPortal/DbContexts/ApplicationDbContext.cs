@@ -212,6 +212,7 @@ namespace HrPortal.DbContexts
 
         public DbSet<LoanApplication> LoanApplications { get; set; }
         public DbSet<ProviderForm> ProviderForms { get; set; }
+        public DbSet<PushDevice> PushDevices { get; set; }
         public DbSet<LoanApplicationAttachment> LoanApplicationAttachments { get; set; }
         public DbSet<LoanApplicationHistory> LoanApplicationHistories { get; set; }
 
@@ -1284,6 +1285,29 @@ namespace HrPortal.DbContexts
                 entity.HasIndex(l => new { l.EmployeeId, l.Status });
 
                 entity.Ignore(l => l.MonthlyInstalment);
+            });
+
+            builder.Entity<PushDevice>(entity =>
+            {
+                entity.HasKey(d => d.Id);
+
+                entity.Property(d => d.Endpoint).IsRequired().HasMaxLength(2000);
+                entity.Property(d => d.P256dh).IsRequired().HasMaxLength(200);
+                entity.Property(d => d.Auth).IsRequired().HasMaxLength(200);
+                entity.Property(d => d.UserAgent).HasMaxLength(300);
+
+                entity.HasIndex(d => d.Endpoint).IsUnique();
+                entity.HasIndex(d => d.UserId);
+
+                entity.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(d => d.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne<Company>()
+                    .WithMany()
+                    .HasForeignKey(d => d.CompanyId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<ProviderForm>(entity =>
