@@ -1,0 +1,41 @@
+@using HrPortal.Services
+@model List<RequestStep>
+
+<ol class="steps" aria-label="Where this request is">
+    @foreach (var step in Model)
+    {
+        var css = step.State switch
+        {
+            StepState.Done => "is-done",
+            StepState.Current => "is-current",
+            StepState.Failed => "is-failed",
+            _ => ""
+        };
+
+        var said = step.State switch
+        {
+            StepState.Done => "done",
+            StepState.Current => "now",
+            StepState.Failed => "stopped here",
+            _ => "still to come"
+        };
+
+        <li class="step @css" aria-current="@(step.State == StepState.Current ? "step" : null)">
+            <span class="step-dot" aria-hidden="true">
+                @if (step.State == StepState.Done)
+                {
+                    <i class="fas fa-check"></i>
+                }
+                else if (step.State == StepState.Failed)
+                {
+                    <i class="fas fa-xmark"></i>
+                }
+                else if (step.State == StepState.Current)
+                {
+                    <i class="fas fa-ellipsis"></i>
+                }
+            </span>
+            <span class="step-label">@step.Label<span class="visually-hidden">, @said</span></span>
+        </li>
+    }
+</ol>

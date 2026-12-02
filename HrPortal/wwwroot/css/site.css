@@ -4861,6 +4861,95 @@ main:has(.policy-reminder) .dash > .install-banner {
     }
 }
 
+.steps {
+    display: flex;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    counter-reset: step;
+}
+
+.step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    top: 0.85rem;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: var(--border-light);
+    z-index: 0;
+}
+
+.step:first-child::before {
+    display: none;
+}
+
+.step.is-done::before,
+.step.is-current::before {
+    background: var(--primary);
+}
+
+.step-dot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0 auto 0.4rem;
+    border-radius: 50%;
+    border: 2px solid var(--border-light);
+    background: var(--bg-card);
+    font-size: 0.75rem;
+}
+
+.step.is-done .step-dot {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.step.is-current .step-dot {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.step.is-current {
+    color: var(--text-primary);
+}
+
+.step.is-failed .step-dot {
+    background: #c02b2b;
+    border-color: #c02b2b;
+    color: #fff;
+}
+
+.step.is-failed {
+    color: #c02b2b;
+}
+
+.step-label {
+    display: block;
+    padding: 0 0.1rem;
+    font-size: clamp(0.62rem, 2.7vw, 0.75rem);
+    line-height: 1.25;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    hyphens: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     @view-transition {
         navigation: none;

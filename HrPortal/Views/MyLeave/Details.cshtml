@@ -30,7 +30,7 @@
                 <i class="fas fa-download" aria-hidden="true"></i> Application form (PDF)
             </a>
 
-            <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+            <a class="btn btn-outline-secondary btn-back" asp-action="Index">Back</a>
 
         </div>
 
@@ -45,6 +45,10 @@
     {
         <div class="alert alert-danger">@TempData["Error"]</div>
     }
+
+    <section class="panel-card mb-3 steps-card">
+        <partial name="_Steps" model="RequestSteps.ForLeave(Model, Model.Employee.SupervisorId != null, Brand.Current.LeaveEndsWithHr)" />
+    </section>
 
     <div class="row g-3">
 
