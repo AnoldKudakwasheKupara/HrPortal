@@ -117,7 +117,7 @@
         actions.Add(("fa-file-arrow-up", "File a document", "Attach a contract or letter to a record.", "is-green", "EmployeeDocument", "Create"));
         actions.Add(("fa-user-graduate", "Course applications", "Who wants to study what, and where each one stands.", "is-violet", "CourseApproval", "Index"));
         actions.Add(("fa-book", "Publish a policy", "Share a policy and see who has read it.", "is-gold", "Policy", "Create"));
-        actions.Add(("fa-calendar-xmark", "Public holidays", "The days leave does not count.", "is-teal", "PublicHoliday", "Index"));
+        actions.Add(("fa-calendar-week", "Team calendar", "Who is away across the company, and when.", "is-teal", "TeamCalendar", "Index"));
     }
     else if (Model.Md != null)
     {
@@ -155,7 +155,7 @@
         actions.Add(("fa-book", "Policies", "Company policies, and who has read them.", "is-green", "Policy", "Index"));
         actions.Add(("fa-bell", "Notifications", "Everything the portal has told you.", "is-violet", "MyNotifications", "Index"));
         actions.Add(("fa-id-badge", "My record", "Your details, documents and next of kin.", "is-gold", "MyProfile", "Index"));
-        actions.Add(("fa-circle-question", "Help and support", "How the portal works, and who to ask.", "is-teal", "Help", "Index"));
+        actions.Add(("fa-calendar-week", "Team calendar", "Who is away across the company, and when.", "is-teal", "TeamCalendar", "Index"));
     }
     else
     {
@@ -196,8 +196,8 @@
         actions.Add(("fa-id-badge", "My record", "Your details, documents and next of kin.", "is-teal", "MyProfile", "Index"));
         actions.Add(("fa-user-graduate", "Apply for a course", "Ask to study a programme.", "is-blue", "MyCourses", "Create"));
         actions.Add(("fa-hand-holding-dollar", "Apply for a loan", "Put in a staff loan application.", "is-green", "MyLoans", "Create"));
-        actions.Add(("fa-book", "Policies", "Read and acknowledge company policies.", "is-violet", "Policy", "Index"));
-        actions.Add(("fa-list-check", "My to-do list", "Your own tasks and reminders.", "is-gold", "Todo", "Index"));
+        actions.Add(("fa-file-signature", "My forms", "Funeral cover and pension forms to fill in and sign.", "is-violet", "MyForms", "Index"));
+        actions.Add(("fa-calendar-week", "Team calendar", "Who in your department is away, and when.", "is-gold", "TeamCalendar", "Index"));
         actions.Add(("fa-address-book", "Staff directory", "Who is who, and how to reach them.", "is-teal", "Directory", "Index"));
     }
 
@@ -617,7 +617,7 @@
         </div>
     </div>
 
-    <div class="dash-section-head">
+    <div class="dash-section-head quick-head">
         <h2>Quick actions</h2>
         <span class="rule"></span>
     </div>
