@@ -69,8 +69,23 @@
         show(false);
     });
 
+    function badge() {
+        var bell = document.querySelector("[data-unread]");
+
+        if (!bell || !("setAppBadge" in navigator)) {
+            return;
+        }
+
+        var count = parseInt(bell.getAttribute("data-unread"), 10) || 0;
+
+        (count > 0 ? navigator.setAppBadge(count) : navigator.clearAppBadge()).catch(function () {
+            return null;
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         show(!installed() && onIphone());
+        badge();
 
         document.querySelectorAll("[data-install-app], [data-install-now]").forEach(function (button) {
             button.addEventListener("click", install);

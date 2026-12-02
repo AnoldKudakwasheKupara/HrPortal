@@ -4434,3 +4434,61 @@ a.strip-item:hover {
         justify-content: flex-start !important;
     }
 }
+
+.topbar-back {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .topbar-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        background: var(--bg-card);
+        color: var(--text-secondary);
+    }
+
+    .mobile-toggle.has-back {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dash {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dash > *,
+    .dash .dash-grid > .dash-col > * {
+        order: 3;
+    }
+
+    .dash .dash-grid,
+    .dash .dash-grid > .dash-col {
+        display: contents;
+    }
+
+    .dash > .dash-masthead,
+    .dash > .install-banner {
+        order: 0;
+    }
+
+    .dash .dash-grid > .dash-col > .dash-attention {
+        order: 1;
+        margin-bottom: 1rem;
+    }
+
+    .dash > .stat-grid {
+        order: 2;
+    }
+
+    .dash .dash-grid > .dash-col > .panel {
+        margin-bottom: 1rem;
+    }
+}

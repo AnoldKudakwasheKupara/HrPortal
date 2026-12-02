@@ -11,7 +11,8 @@
     var words = {
         ".pdf": "PDF", ".doc": "Word", ".docx": "Word", ".xls": "Excel", ".xlsx": "Excel",
         ".ppt": "PowerPoint", ".pptx": "PowerPoint", ".txt": "text", ".csv": "CSV",
-        ".png": "pictures", ".jpg": "pictures", ".jpeg": "pictures", "application/pdf": "PDF"
+        ".png": "pictures", ".jpg": "pictures", ".jpeg": "pictures", "application/pdf": "PDF",
+        "image/jpeg": "pictures", "image/png": "pictures"
     };
 
     function size(bytes) {
@@ -93,6 +94,11 @@
     function enhance(input) {
         if (input.getAttribute("data-upload") === "plain" || input.closest(".drop-zone")) {
             return;
+        }
+
+        if (!input.getAttribute("accept") && defaultTypes.length) {
+            var pictures = defaultTypes.indexOf(".jpg") >= 0 ? ["image/jpeg", "image/png"] : [];
+            input.setAttribute("accept", defaultTypes.concat(pictures).join(","));
         }
 
         var types = typesOf(input);

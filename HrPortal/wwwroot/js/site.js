@@ -21,6 +21,30 @@ function toggleSidebar() {
     }
 }
 
+document.addEventListener("click", function (event) {
+    "use strict";
+
+    var back = event.target.closest("[data-back]");
+
+    if (!back) {
+        return;
+    }
+
+    var cameHere = false;
+
+    try {
+        cameHere = document.referrer !== "" && new URL(document.referrer).origin === window.location.origin;
+    } catch (ignored) {
+        cameHere = false;
+    }
+
+    if (cameHere && window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = back.getAttribute("data-fallback") || "/";
+    }
+});
+
 function closeSidebar() {
     "use strict";
 

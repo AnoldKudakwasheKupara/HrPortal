@@ -69,7 +69,23 @@
 
                 <div class="topbar-left">
 
-                    <button class="mobile-toggle"
+                    @{
+                        var pageAction = ViewContext.RouteData.Values["action"] as string;
+                        var pageController = ViewContext.RouteData.Values["controller"] as string;
+                        var innerPage = pageController != null &&
+                                        !string.Equals(pageAction, "Index", StringComparison.OrdinalIgnoreCase);
+                    }
+
+                    @if (innerPage)
+                    {
+                        <button type="button" class="topbar-back" data-back
+                                data-fallback="@Url.Action("Index", "Home", new { area = "" })"
+                                aria-label="Back">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                    }
+
+                    <button class="mobile-toggle @(innerPage ? "has-back" : "")"
                             onclick="toggleSidebar()"
                             aria-label="Toggle menu">
                         <i class="fas fa-bars"></i>
@@ -116,7 +132,7 @@
                             <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
                         </button>
 
-                        <a class="topbar-bell"
+                        <a class="topbar-bell" data-unread="@unread"
                            asp-controller="MyNotifications"
                            asp-action="Index"
                            aria-label="@(unread == 1
