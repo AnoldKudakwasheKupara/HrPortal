@@ -21,6 +21,19 @@ function toggleSidebar() {
     }
 }
 
+document.addEventListener("keydown", function (event) {
+    "use strict";
+
+    var link = document.querySelector("[data-search-link]");
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName) ||
+        (document.activeElement && document.activeElement.isContentEditable);
+
+    if (link && event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        window.location.href = link.href;
+    }
+});
+
 document.addEventListener("click", function (event) {
     "use strict";
 

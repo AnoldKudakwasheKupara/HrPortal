@@ -1,0 +1,59 @@
+@model List<HrPortal.Controllers.SearchHit>
+
+@{
+    ViewData["Title"] = "Search";
+    var q = ViewBag.Query as string;
+}
+
+<div class="container">
+
+    <form method="get" asp-action="Index" class="search-page-form" role="search">
+        <label for="search-q" class="visually-hidden">Search the portal</label>
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="search-q" name="q" type="search" class="form-control" value="@q" autocomplete="off" autofocus
+               placeholder="Search people, documents, policies, requests..." enterkeyhint="search" />
+    </form>
+
+    @if (string.IsNullOrEmpty(q) || q.Length < 2)
+    {
+        <p class="text-muted mt-3">
+            Type at least two letters. You can find colleagues, company documents and policies, your own requests by
+            their number, and pages such as "loan" or "calendar".
+        </p>
+    }
+    else if (!Model.Any())
+    {
+        <div class="list-empty mt-3">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <p>Nothing found for "@q". Try a shorter word, or a name.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var group in Model.GroupBy(h => h.Group))
+        {
+            <section class="panel-card mt-3 search-group">
+                <h3 class="panel-head">@group.Key <span class="tab-count">@group.Count()</span></h3>
+                <ul class="search-results">
+                    @foreach (var hit in group)
+                    {
+                        <li>
+                            <a href="@hit.Url">
+                                <span class="search-icon" aria-hidden="true"><i class="fas @hit.Icon"></i></span>
+                                <span class="search-text">
+                                    <strong>@hit.Title</strong>
+                                    @if (!string.IsNullOrEmpty(hit.Detail))
+                                    {
+                                        <span>@hit.Detail</span>
+                                    }
+                                </span>
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+
+</div>
