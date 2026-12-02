@@ -1,0 +1,20 @@
+@model int?
+
+<div class="leave-preview" data-leave-preview hidden aria-live="polite"
+     data-url="@Url.Action("Preview", "MyLeave", new { id = Model })">
+
+    <div class="leave-preview-main">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+        <div>
+            <strong data-preview-days></strong>
+            <span data-preview-balance></span>
+        </div>
+    </div>
+
+    <p class="leave-preview-problem" data-preview-problem hidden></p>
+
+    <p class="leave-preview-away" data-preview-away hidden>
+        <i class="fas fa-user-clock" aria-hidden="true"></i> <span></span>
+    </p>
+
+</div>

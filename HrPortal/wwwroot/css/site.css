@@ -4999,3 +4999,59 @@ main:has(.policy-reminder) .dash > .install-banner {
     height: 100%;
     background: var(--primary);
 }
+
+.leave-preview {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--primary-edge);
+    border-radius: 12px;
+    background: var(--primary-soft);
+}
+
+.leave-preview-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.leave-preview-main i {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.leave-preview-main strong {
+    display: block;
+}
+
+.leave-preview.is-short {
+    border-color: #ffe0b3;
+    background: #fff5e6;
+}
+
+.leave-preview.is-short .leave-preview-main i {
+    color: #b45309;
+}
+
+.leave-preview.is-blocked {
+    border-color: #fed7d7;
+    background: #fff5f5;
+}
+
+.leave-preview.is-blocked .leave-preview-main i {
+    color: #c02b2b;
+}
+
+.leave-preview-problem {
+    margin: 0.5rem 0 0;
+    color: #c02b2b;
+    font-size: 0.9rem;
+}
+
+.leave-preview-away {
+    margin: 0.5rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-light);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}

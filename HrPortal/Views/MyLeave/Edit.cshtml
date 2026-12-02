@@ -141,6 +141,8 @@
 
                 </div>
 
+                <partial name="_LeavePreview" model="(int?)Model.Id" />
+
                 <div class="mb-4">
 
                     <label asp-for="Reason"
@@ -181,5 +183,6 @@
 </div>
 
 @section Scripts {
+    <script src="~/js/leave-preview.js" asp-append-version="true"></script>
     <partial name="_ValidationScriptsPartial" />
 }
