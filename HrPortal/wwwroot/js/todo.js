@@ -1,6 +1,26 @@
 (function () {
     "use strict";
 
+    var adder = document.querySelector(".todo-add");
+    var opener = document.querySelector(".todo-add-open");
+
+    if (adder && opener && window.matchMedia("(max-width: 767.98px)").matches &&
+        !adder.querySelector(".validation-summary-errors, .field-validation-error, .text-danger:not(:empty):not(span)")) {
+        adder.hidden = true;
+        opener.hidden = false;
+
+        opener.addEventListener("click", function () {
+            adder.hidden = false;
+            opener.hidden = true;
+
+            var first = adder.querySelector("input:not([type=hidden]), textarea");
+
+            if (first) {
+                first.focus();
+            }
+        });
+    }
+
     var sort = document.getElementById("todo-sort");
 
     if (sort) {

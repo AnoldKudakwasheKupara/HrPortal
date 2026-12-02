@@ -1,0 +1,66 @@
+@inject HrPortal.Services.NotificationBadgeService Notifications
+
+@{
+    var unread = await Notifications.UnreadCountAsync();
+    var ctrl = ViewContext.RouteData.Values["controller"] as string;
+    var act = ViewContext.RouteData.Values["action"] as string;
+    var isMd = User.IsInRole(HrPortal.Security.Roles.Md);
+
+    string Here(string controller, string? action = null) =>
+        string.Equals(ctrl, controller, StringComparison.OrdinalIgnoreCase) &&
+        (action == null || string.Equals(act, action, StringComparison.OrdinalIgnoreCase))
+            ? "active"
+            : "";
+
+    string? Current(string css) => css == "active" ? "page" : null;
+
+    var home = Here("Home", "Index");
+    var leave = isMd ? Here("LeaveApproval", "FinalApproval") : Here("MyLeave");
+    var todo = Here("Todo", "Index");
+    var alerts = Here("MyNotifications");
+}
+
+<nav class="bottom-nav" aria-label="Quick navigation">
+
+    <a class="bottom-nav-item @home" asp-controller="Home" asp-action="Index" aria-current="@Current(home)">
+        <i class="fas fa-house" aria-hidden="true"></i>
+        <span>Home</span>
+    </a>
+
+    @if (isMd)
+    {
+        <a class="bottom-nav-item @leave" asp-controller="LeaveApproval" asp-action="FinalApproval" aria-current="@Current(leave)">
+            <i class="fas fa-stamp" aria-hidden="true"></i>
+            <span>Approvals</span>
+        </a>
+    }
+    else
+    {
+        <a class="bottom-nav-item @leave" asp-controller="MyLeave" asp-action="Index" aria-current="@Current(leave)">
+            <i class="fas fa-calendar-days" aria-hidden="true"></i>
+            <span>Leave</span>
+        </a>
+    }
+
+    <a class="bottom-nav-item @todo" asp-controller="Todo" asp-action="Index" aria-current="@Current(todo)">
+        <i class="fas fa-list-check" aria-hidden="true"></i>
+        <span>To-Do</span>
+    </a>
+
+    <a class="bottom-nav-item @alerts" asp-controller="MyNotifications" asp-action="Index" aria-current="@Current(alerts)">
+        <span class="bottom-nav-icon">
+            <i class="fas fa-bell" aria-hidden="true"></i>
+            @if (unread > 0)
+            {
+                <span class="bottom-nav-count">@(unread > 9 ? "9+" : unread.ToString())</span>
+            }
+        </span>
+        <span>@(unread > 0 ? $"Alerts ({unread})" : "Alerts")</span>
+    </a>
+
+    <button type="button" class="bottom-nav-item" onclick="toggleSidebar()" aria-label="Open the full menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span>Menu</span>
+    </button>
+
+</nav>

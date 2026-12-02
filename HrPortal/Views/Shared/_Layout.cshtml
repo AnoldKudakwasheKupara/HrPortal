@@ -14,7 +14,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@ViewData["Title"] - @Brand.Current.PortalName</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content(Brand.Current.Asset("icon-32.png"))" />
@@ -228,5 +228,10 @@
     <script src="~/js/filters.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <partial name="_InstallHelp" />
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <partial name="_BottomNav" />
+    }
 </body>
 </html>
