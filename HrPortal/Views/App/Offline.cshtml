@@ -1,0 +1,42 @@
+@{
+    Layout = null;
+
+    var brand = Brand.Current;
+    var icon = ViewBag.Icon as string;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="@brand.Colors.Primary" />
+    <title>No connection - @brand.PortalName</title>
+    <style>
+        :root { --brand: @brand.Colors.Primary; --ink: #1f2937; --muted: #6b7280; --page: #f6f5f1; --card: #ffffff; }
+        @@media (prefers-color-scheme: dark) {
+            :root { --ink: #e5e7eb; --muted: #9ca3af; --page: #111827; --card: #1f2937; }
+        }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+               background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+        main { max-width: 22rem; margin: 1rem; padding: 2rem 1.5rem; text-align: center;
+               background: var(--card); border-radius: 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08); }
+        img { width: 72px; height: 72px; border-radius: 16px; }
+        h1 { font-size: 1.3rem; margin: 1rem 0 0.5rem; }
+        p { color: var(--muted); line-height: 1.5; margin: 0 0 1.5rem; }
+        button { font: inherit; font-weight: 600; color: #fff; background: var(--brand); border: 0;
+                 border-radius: 10px; padding: 0.75rem 1.5rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <main>
+        @if (icon != null)
+        {
+            <img src="@icon" alt="" />
+        }
+        <h1>You are offline</h1>
+        <p>@brand.PortalName needs an internet connection. Check your signal or Wi-Fi, then try again.</p>
+        <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+</body>
+</html>

@@ -6,7 +6,7 @@
     <title>@ViewData["Title"] - @Brand.Current.PortalName</title>
     <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content(Brand.Current.Asset("icon-32.png"))" />
     <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content(Brand.Current.Asset("icon-512.png"))" />
-    <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content(Brand.Current.Asset("icon-180.png"))" />
+    <partial name="_AppHead" />
 
     <link rel="stylesheet" href="~/fonts/montserrat/montserrat.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/fontawesome/css/fontawesome.min.css" />

@@ -53,7 +53,7 @@ namespace HrPortal.Tests.Branding
         [MemberData(nameof(Companies))]
         public void It_has_all_its_artwork(string key)
         {
-            foreach (var file in new[] { "logo.png", "logo-on-dark.png", "logo-email.png", "icon-32.png", "icon-180.png", "icon-512.png" })
+            foreach (var file in new[] { "logo.png", "logo-on-dark.png", "logo-email.png", "icon-32.png", "icon-180.png", "icon-512.png" }.Concat(AppManifest.Icons))
                 Assert.True(File.Exists(Path.Combine(Project, "wwwroot", "brands", key, file)), $"{key} has no {file}");
         }
 

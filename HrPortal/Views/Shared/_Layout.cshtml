@@ -19,7 +19,7 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content(Brand.Current.Asset("icon-32.png"))" />
     <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content(Brand.Current.Asset("icon-512.png"))" />
-    <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content(Brand.Current.Asset("icon-180.png"))" />
+    <partial name="_AppHead" />
 
     <link rel="stylesheet" href="~/fonts/montserrat/montserrat.css" asp-append-version="true" />
 
@@ -227,5 +227,6 @@
     <script src="~/js/idle.js" asp-append-version="true"></script>
     <script src="~/js/filters.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <partial name="_InstallHelp" />
 </body>
 </html>

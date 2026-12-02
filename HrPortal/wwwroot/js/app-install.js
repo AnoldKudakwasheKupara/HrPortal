@@ -1,0 +1,95 @@
+(function () {
+    "use strict";
+
+    var DISMISSED = "install-banner-dismissed";
+    var deferred = null;
+
+    function installed() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function onIphone() {
+        var ua = window.navigator.userAgent;
+        var ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+
+        return (/iPhone|iPad|iPod/.test(ua) || ipad) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+    }
+
+    function dismissed() {
+        try { return window.localStorage.getItem(DISMISSED) === "1"; } catch (ignored) { return false; }
+    }
+
+    function show(canInstall) {
+        document.querySelectorAll("[data-install-app]").forEach(function (item) {
+            item.hidden = !canInstall;
+        });
+
+        document.querySelectorAll("[data-install-banner]").forEach(function (banner) {
+            banner.hidden = !canInstall || dismissed();
+        });
+    }
+
+    function install() {
+        if (deferred) {
+            deferred.prompt();
+            deferred.userChoice.then(function () {
+                deferred = null;
+                show(false);
+            });
+            return;
+        }
+
+        var help = document.getElementById("install-help");
+
+        if (help && typeof help.showModal === "function") {
+            help.showModal();
+        }
+    }
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {
+                return null;
+            });
+        });
+    }
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferred = event;
+        show(!installed());
+    });
+
+    window.addEventListener("appinstalled", function () {
+        deferred = null;
+        show(false);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        show(!installed() && onIphone());
+
+        document.querySelectorAll("[data-install-app], [data-install-now]").forEach(function (button) {
+            button.addEventListener("click", install);
+        });
+
+        document.querySelectorAll("[data-install-dismiss]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                try { window.localStorage.setItem(DISMISSED, "1"); } catch (ignored) { deferred = deferred || null; }
+
+                document.querySelectorAll("[data-install-banner]").forEach(function (banner) {
+                    banner.hidden = true;
+                });
+            });
+        });
+
+        document.querySelectorAll("[data-install-close]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var help = document.getElementById("install-help");
+
+                if (help) {
+                    help.close();
+                }
+            });
+        });
+    });
+}());
