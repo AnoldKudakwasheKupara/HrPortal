@@ -234,3 +234,8 @@
 [data-section="Privacy"] .page-head-simple::before {
     content: "\f502";
 }
+
+[data-section="Feedback"] .page-head::before,
+[data-section="Feedback"] .page-head-simple::before {
+    content: "\f4ad";
+}

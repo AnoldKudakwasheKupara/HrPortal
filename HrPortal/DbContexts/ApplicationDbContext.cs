@@ -213,6 +213,8 @@ namespace HrPortal.DbContexts
         public DbSet<LoanApplication> LoanApplications { get; set; }
         public DbSet<ProviderForm> ProviderForms { get; set; }
         public DbSet<PushDevice> PushDevices { get; set; }
+        public DbSet<Feedback> Feedback { get; set; }
+        public DbSet<PageUsage> PageUsage { get; set; }
         public DbSet<LoanApplicationAttachment> LoanApplicationAttachments { get; set; }
         public DbSet<LoanApplicationHistory> LoanApplicationHistories { get; set; }
 
@@ -1285,6 +1287,35 @@ namespace HrPortal.DbContexts
                 entity.HasIndex(l => new { l.EmployeeId, l.Status });
 
                 entity.Ignore(l => l.MonthlyInstalment);
+            });
+
+            builder.Entity<Feedback>(entity =>
+            {
+                entity.ToTable("Feedback");
+                entity.HasKey(f => f.Id);
+                entity.Property(f => f.Page).IsRequired().HasMaxLength(300);
+                entity.Property(f => f.Message).IsRequired().HasMaxLength(2000);
+                entity.Property(f => f.Device).HasMaxLength(300);
+                entity.HasIndex(f => new { f.CompanyId, f.CreatedAt });
+
+                entity.HasOne(f => f.Employee)
+                    .WithMany()
+                    .HasForeignKey(f => f.EmployeeId)
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasOne<Company>()
+                    .WithMany()
+                    .HasForeignKey(f => f.CompanyId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<PageUsage>(entity =>
+            {
+                entity.ToTable("PageUsage");
+                entity.HasKey(u => u.Id);
+                entity.Property(u => u.Page).IsRequired().HasMaxLength(120);
+                entity.Property(u => u.Day).HasColumnType("date");
+                entity.HasIndex(u => new { u.Day, u.CompanyId, u.Page }).IsUnique();
             });
 
             builder.Entity<PushDevice>(entity =>

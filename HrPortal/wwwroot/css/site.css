@@ -4964,3 +4964,38 @@ main:has(.policy-reminder) .dash > .install-banner {
         transform: none !important;
     }
 }
+
+.feedback-item {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-card);
+}
+
+.feedback-item.is-done {
+    opacity: 0.6;
+}
+
+.usage-list {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.usage-list li {
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+}
+
+.usage-bar {
+    height: 6px;
+    margin-top: 0.25rem;
+    border-radius: 999px;
+    background: var(--border-light);
+    overflow: hidden;
+}
+
+.usage-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+}

@@ -411,6 +411,11 @@
                 </a>
             }
 
+            <a class="nav-item @OnAction("Feedback", "Index")"
+               asp-controller="Feedback" asp-action="Index">
+                <i class="fas fa-comments"></i> Feedback &amp; Usage
+            </a>
+
             <a class="nav-item @On("Settings")"
                asp-controller="Settings" asp-action="Index">
                 <i class="fas fa-sliders"></i> Settings
@@ -433,6 +438,12 @@
         <button type="button" class="nav-item nav-button" data-install-app hidden>
             <i class="fas fa-mobile-screen-button"></i> Install the app
         </button>
+
+        <a class="nav-item @OnAction("Feedback", "Create")"
+           asp-controller="Feedback" asp-action="Create"
+           asp-route-from="@(Context.Request.Path + Context.Request.QueryString)">
+            <i class="fas fa-comment-dots"></i> Send feedback
+        </a>
 
         <a class="nav-item @On("Help")"
            asp-controller="Help" asp-action="Index">

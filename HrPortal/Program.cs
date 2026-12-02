@@ -270,7 +270,9 @@ builder.Services.Configure<GzipCompressionProviderOptions>(options =>
 
 builder.Services.AddRateLimiter(SignInLimits.Configure);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<PageUsageFilter>();
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.AddService<PageUsageFilter>());
 
 builder.Services.AddRazorPages(options =>
 {
