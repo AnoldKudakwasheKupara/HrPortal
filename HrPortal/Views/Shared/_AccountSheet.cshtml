@@ -1,0 +1,41 @@
+@model (string Name, string Role)
+
+<dialog id="account-sheet" class="account-sheet" aria-labelledby="account-sheet-name">
+
+    <div class="account-sheet-head">
+        <div class="user-avatar" aria-hidden="true">@Model.Name.Trim()[0].ToString().ToUpper()</div>
+        <div>
+            <div class="account-sheet-name" id="account-sheet-name">@Model.Name</div>
+            <div class="account-sheet-role">@Model.Role</div>
+        </div>
+        <button type="button" class="btn-close" data-account-close aria-label="Close"></button>
+    </div>
+
+    <nav class="account-sheet-list" aria-label="Account">
+
+        <a class="account-sheet-item" asp-controller="MyProfile" asp-action="Index">
+            <i class="fas fa-id-badge" aria-hidden="true"></i> My profile
+        </a>
+
+        <a class="account-sheet-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+            <i class="fas fa-user-gear" aria-hidden="true"></i> My account and sign-in
+        </a>
+
+        <button type="button" class="account-sheet-item" data-theme-toggle>
+            <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
+            <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>
+            <span data-theme-label>Dark mode</span>
+        </button>
+
+        <form asp-area="Identity"
+              asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+              method="post">
+            <button type="submit" class="account-sheet-item is-danger">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sign out
+            </button>
+        </form>
+
+    </nav>
+
+</dialog>

@@ -150,6 +150,11 @@
 
                         </a>
 
+                        <button type="button" class="phone-account" data-account-open
+                                aria-label="Your account: @displayName" aria-haspopup="dialog">
+                            <span class="user-avatar">@displayName.Trim()[0].ToString().ToUpper()</span>
+                        </button>
+
                         <div class="user-profile">
 
                             <a asp-area="Identity"
@@ -245,6 +250,17 @@
     <script src="~/js/push.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <partial name="_InstallHelp" />
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var sheetName = User.FindFirst(ApplicationUserClaimsPrincipalFactory.FullNameClaim)?.Value ?? User.Identity?.Name ?? "User";
+        var sheetRole = User.IsInRole("Administrator") ? "Administrator"
+            : User.IsInRole("HR Officer") ? Brand.Current.HrTitle
+            : User.IsInRole("MD") ? Brand.Current.DirectorTitle
+            : "Employee";
+
+        <partial name="_AccountSheet" model="(sheetName, sheetRole)" />
+    }
 
     @if (SignInManager.IsSignedIn(User))
     {

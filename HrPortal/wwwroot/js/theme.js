@@ -34,27 +34,38 @@
     apply(read());
 
     document.addEventListener("DOMContentLoaded", function () {
-        var button = document.getElementById("themeToggle");
+        var buttons = Array.prototype.slice.call(
+            document.querySelectorAll("#themeToggle, [data-theme-toggle]"));
 
-        if (!button) {
+        if (!buttons.length) {
             return;
         }
 
         function describe() {
             var label = isDark() ? "Switch to light theme" : "Switch to dark theme";
 
-            button.setAttribute("aria-label", label);
-            button.setAttribute("title", label);
+            buttons.forEach(function (button) {
+                var text = button.querySelector("[data-theme-label]");
+
+                if (text) {
+                    text.textContent = isDark() ? "Light mode" : "Dark mode";
+                } else {
+                    button.setAttribute("aria-label", label);
+                    button.setAttribute("title", label);
+                }
+            });
         }
 
         describe();
 
-        button.addEventListener("click", function () {
-            var next = isDark() ? "light" : "dark";
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var next = isDark() ? "light" : "dark";
 
-            apply(next);
-            save(next);
-            describe();
+                apply(next);
+                save(next);
+                describe();
+            });
         });
     });
 }());

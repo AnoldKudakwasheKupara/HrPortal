@@ -24,7 +24,7 @@
                 @Model.RemainingDays.ToString("0.##") @(Math.Abs(Model.RemainingDays) == 1 ? "day" : "days") @(over ? "over" : "left")
             </span>
 
-            <a asp-action="Index" asp-route-year="@Model.Year" class="btn btn-outline-secondary">Back</a>
+            <a asp-action="Index" asp-route-year="@Model.Year" class="btn btn-outline-secondary btn-back">Back</a>
 
         </div>
 

@@ -170,6 +170,8 @@ html[data-theme="dark"] .bg-light { background-color: var(--bg-card) !important;
 .theme-toggle .theme-icon-light { display: none; }
 html[data-theme="dark"] .theme-toggle .theme-icon-dark { display: none; }
 html[data-theme="dark"] .theme-toggle .theme-icon-light { display: inline-block; }
+html[data-theme="dark"] [data-theme-toggle] .theme-icon-dark { display: none; }
+html[data-theme="dark"] [data-theme-toggle] .theme-icon-light { display: inline-block; }
 
 html[data-theme="dark"] .profile-link { background: rgba(255, 255, 255, 0.04); }
 

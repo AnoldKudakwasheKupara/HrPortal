@@ -24,6 +24,18 @@ function toggleSidebar() {
 document.addEventListener("click", function (event) {
     "use strict";
 
+    var sheet = document.getElementById("account-sheet");
+
+    if (sheet && event.target.closest("[data-account-open]")) {
+        sheet.showModal();
+        return;
+    }
+
+    if (sheet && (event.target.closest("[data-account-close]") || event.target === sheet)) {
+        sheet.close();
+        return;
+    }
+
     var back = event.target.closest("[data-back]");
 
     if (!back) {
