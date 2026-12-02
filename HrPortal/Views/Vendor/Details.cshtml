@@ -11,7 +11,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.Name</h2>
+            <h1>@Model.Name</h1>
             <p>@Model.ProductOrService</p>
         </div>
 
@@ -40,9 +40,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-box-open" aria-hidden="true"></i> What They Supply
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-note-sticky" aria-hidden="true"></i> Notes</h4>
+                    <h3><i class="fas fa-note-sticky" aria-hidden="true"></i> Notes</h3>
                     <p class="pre-line">@(Blank(Model.Notes) ?? "Nothing recorded against this vendor.")</p>
                 </div>
 
@@ -82,9 +82,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-address-card" aria-hidden="true"></i> Contact Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -155,7 +155,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-location-dot" aria-hidden="true"></i> Address</h4>
+                    <h3><i class="fas fa-location-dot" aria-hidden="true"></i> Address</h3>
                     <p class="pre-line">@(Blank(Model.Address) ?? "Not recorded")</p>
                 </div>
 
@@ -167,9 +167,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">
@@ -188,9 +188,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Vendor Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Status</dt>

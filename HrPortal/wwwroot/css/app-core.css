@@ -86,8 +86,15 @@
     --radius-sm: 0.375rem;
 }
 
-html { font-size: 14px; }
-@media (min-width: 768px) { html { font-size: 16px; } }
+/* Percentages, so a larger font chosen in the browser or phone settings still applies. */
+html { font-size: 87.5%; }
+html[data-text-size="large"] { font-size: 100%; }
+html[data-text-size="larger"] { font-size: 112.5%; }
+@media (min-width: 768px) {
+    html { font-size: 100%; }
+    html[data-text-size="large"] { font-size: 112.5%; }
+    html[data-text-size="larger"] { font-size: 125%; }
+}
 
 a:focus-visible,
 button:focus-visible,

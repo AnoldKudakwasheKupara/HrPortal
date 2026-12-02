@@ -15,7 +15,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@ProviderFormRules.Title(Model.Kind)</h2>
+            <h1>@ProviderFormRules.Title(Model.Kind)</h1>
             <p>@Model.Reference</p>
         </div>
 
@@ -50,9 +50,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-file-pdf" aria-hidden="true"></i> The Form
-                </h3>
+                </h2>
 
                 <iframe class="form-preview" title="The filled form" src="@Url.Action("Form", new { id = Model.Id })#navpanes=0&amp;view=FitH"></iframe>
 
@@ -66,10 +66,10 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-list-check" aria-hidden="true"></i> Still to Do
                         <span class="tab-count">@problems.Count</span>
-                    </h3>
+                    </h2>
 
                     <ul class="mb-3">
                         @foreach (var problem in problems)
@@ -88,9 +88,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-signature" aria-hidden="true"></i> Sign and Send
-                    </h3>
+                    </h2>
 
                     <p>
                         @(Model.Kind == ProviderFormKind.Minerva
@@ -126,9 +126,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Where It Is
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Provider</dt>

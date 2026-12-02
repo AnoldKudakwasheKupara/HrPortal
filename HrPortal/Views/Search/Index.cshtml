@@ -7,6 +7,8 @@
 
 <div class="container">
 
+    <h1 class="visually-hidden">Search</h1>
+
     <form method="get" asp-action="Index" class="search-page-form" role="search">
         <label for="search-q" class="visually-hidden">Search the portal</label>
         <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
@@ -33,7 +35,7 @@
         foreach (var group in Model.GroupBy(h => h.Group))
         {
             <section class="panel-card mt-3 search-group">
-                <h3 class="panel-head">@group.Key <span class="tab-count">@group.Count()</span></h3>
+                <h2 class="panel-head">@group.Key <span class="tab-count">@group.Count()</span></h2>
                 <ul class="search-results">
                     @foreach (var hit in group)
                     {

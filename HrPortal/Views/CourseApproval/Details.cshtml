@@ -21,7 +21,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.ApplicationNumber</h2>
+            <h1>@Model.ApplicationNumber</h1>
             <p>@Model.Employee.FirstName @Model.Employee.LastName, @Model.ProgramIntended</p>
         </div>
 
@@ -65,9 +65,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-gavel" aria-hidden="true"></i> Supervisor Approval
-                    </h3>
+                    </h2>
 
                     <form method="post">
 
@@ -98,9 +98,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-gavel" aria-hidden="true"></i> Your Review
-                    </h3>
+                    </h2>
 
                     <form asp-action="HrApprove" asp-route-id="@Model.Id" method="post" class="mb-3">
                         <label for="approveComment" class="form-label">Pass to @Brand.Current.TheCourseApprover</label>
@@ -139,9 +139,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-stamp" aria-hidden="true"></i> Your Decision
-                    </h3>
+                    </h2>
 
                     <form asp-action="Approve" asp-route-id="@Model.Id" method="post" class="mb-3">
                         <label for="mdApproveComment" class="form-label">Approve the application</label>
@@ -170,9 +170,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-gavel" aria-hidden="true"></i> Decision
-                    </h3>
+                    </h2>
 
                     @if (isHr && Model.Status == CourseApplicationStatus.Approved)
                     {
@@ -196,9 +196,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Application Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Application No.</dt>

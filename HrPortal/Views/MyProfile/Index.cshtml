@@ -16,7 +16,7 @@
     <div class="page-head">
 
         <div>
-            <h2>My Profile</h2>
+            <h1>My Profile</h1>
             <p>Your employment record, the documents on your file and the notices the portal has sent you.</p>
         </div>
 
@@ -80,9 +80,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-id-badge" aria-hidden="true"></i> Employment Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -170,9 +170,9 @@
 
                 <div class="panel-head-split">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-people-roof" aria-hidden="true"></i> Next of Kin
-                    </h3>
+                    </h2>
 
                     <div class="table-actions">
 
@@ -263,10 +263,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-folder-open" aria-hidden="true"></i> My Documents
                     <span class="tab-count">@Model.Documents.Count</span>
-                </h3>
+                </h2>
 
                 @if (!Model.Documents.Any())
                 {
@@ -348,9 +348,9 @@
             <section class="panel-card mb-3">
 
                 <div class="panel-head-split">
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-bell" aria-hidden="true"></i> Recent Notices
-                    </h3>
+                    </h2>
                     <a class="small fw-semibold" asp-controller="MyNotifications" asp-action="Index">See all</a>
                 </div>
 

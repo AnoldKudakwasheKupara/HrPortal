@@ -23,7 +23,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@(isTrainer ? "Training I Lead" : "Training Materials")</h2>
+            <h1>@(isTrainer ? "Training I Lead" : "Training Materials")</h1>
             <p>
                 @(isTrainer
                     ? "The courses you are delivering, and the content you have posted for them."
@@ -90,10 +90,10 @@
     {
         <section class="panel-card mb-4">
 
-            <h3 class="panel-head">
+            <h2 class="panel-head">
                 <i class="fas fa-chalkboard-user" aria-hidden="true"></i> Courses You Are Delivering
                 <span class="tab-count">@leading.Count</span>
-            </h3>
+            </h2>
 
             <div class="table-responsive">
 
@@ -191,10 +191,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-file-lines" aria-hidden="true"></i> Materials
             <span class="tab-count">@shown.Count</span>
-        </h3>
+        </h2>
 
         @if (!shown.Any())
         {

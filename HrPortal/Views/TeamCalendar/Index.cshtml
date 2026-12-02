@@ -23,7 +23,7 @@
 
     <div class="page-head">
         <div>
-            <h2>Team Calendar</h2>
+            <h1>Team Calendar</h1>
             <p>
                 @(Model.WholeCompany
                     ? "Who is away, across the company. Leave still waiting for a decision is shown striped."
@@ -38,7 +38,7 @@
             <a class="btn btn-outline-secondary" asp-route-year="@prev.Year" asp-route-month="@prev.Month" asp-route-department="@Model.DepartmentId" aria-label="Previous month">
                 <i class="fas fa-chevron-left" aria-hidden="true"></i>
             </a>
-            <h3>@month.ToString("MMMM yyyy")</h3>
+            <h2>@month.ToString("MMMM yyyy")</h2>
             <a class="btn btn-outline-secondary" asp-route-year="@next.Year" asp-route-month="@next.Month" asp-route-department="@Model.DepartmentId" aria-label="Next month">
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
             </a>
@@ -119,10 +119,10 @@
 
     <section class="panel-card mb-3">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-list" aria-hidden="true"></i> Away in @month.ToString("MMMM")
             <span class="tab-count">@withLeave.Count</span>
-        </h3>
+        </h2>
 
         @if (!Model.Leave.Any())
         {

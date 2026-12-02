@@ -34,7 +34,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@ViewData["Title"]</h2>
+            <h1>@ViewData["Title"]</h1>
             <p>
                 @if (stage == "HR")
                 {
@@ -71,10 +71,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-inbox" aria-hidden="true"></i> Waiting for You
             <span class="tab-count">@all.Count</span>
-        </h3>
+        </h2>
 
         @if (!all.Any())
         {

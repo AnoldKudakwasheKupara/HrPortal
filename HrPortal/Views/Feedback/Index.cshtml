@@ -13,7 +13,7 @@
 
     <div class="page-head">
         <div>
-            <h2>Feedback and usage</h2>
+            <h1>Feedback and usage</h1>
             <p>What staff have reported, and which pages they open most on @Brand.Current.ShortName's portal.</p>
         </div>
     </div>
@@ -24,10 +24,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-comments" aria-hidden="true"></i> Feedback
                     <span class="tab-count">@open open</span>
-                </h3>
+                </h2>
 
                 @if (!Model.Any())
                 {
@@ -69,9 +69,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-chart-simple" aria-hidden="true"></i> Most opened pages
-                </h3>
+                </h2>
 
                 <nav class="filter-pills mb-3" aria-label="Period">
                     @foreach (var span in new[] { 7, 30, 90 })

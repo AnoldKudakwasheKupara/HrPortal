@@ -23,7 +23,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@ViewData["Title"]</h2>
+            <h1>@ViewData["Title"]</h1>
             <p>Every loan application sent at @Brand.Current.ShortName, newest first, whoever it is with. You can look and download forms; decisions stay with the approvers.</p>
         </div>
 
@@ -33,11 +33,11 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i>
             @(show == "open" ? "In Progress" : "Every Application")
             <span class="tab-count">@shown.Count</span>
-        </h3>
+        </h2>
 
         @if (!shown.Any())
         {

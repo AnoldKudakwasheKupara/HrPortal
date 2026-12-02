@@ -13,7 +13,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.Title</h2>
+            <h1>@Model.Title</h1>
             <p>Training course @(Model.TrainingDate.HasValue ? "on " + Model.TrainingDate.Value.ToString("d MMM yyyy") : "not yet scheduled")</p>
         </div>
 
@@ -42,9 +42,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-chalkboard-user" aria-hidden="true"></i> Course Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -105,7 +105,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-align-left" aria-hidden="true"></i> Description</h4>
+                    <h3><i class="fas fa-align-left" aria-hidden="true"></i> Description</h3>
                     <p class="pre-line">@(Model.Description ?? "No description provided.")</p>
                 </div>
 
@@ -113,10 +113,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-users" aria-hidden="true"></i> Assigned Employees
                     <span class="tab-count">@assignments.Count</span>
-                </h3>
+                </h2>
 
                 @if (!assignments.Any())
                 {
@@ -170,10 +170,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-file-lines" aria-hidden="true"></i> Course Materials
                     <span class="tab-count">@Model.Materials.Count</span>
-                </h3>
+                </h2>
 
                 @if (!Model.Materials.Any())
                 {
@@ -203,9 +203,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">
@@ -218,9 +218,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-chart-pie" aria-hidden="true"></i> Progress
-                </h3>
+                </h2>
 
                 <div class="balance-bar mb-2" role="img" aria-label="@completed of @assignments.Count completed">
                     <span class="is-used" style="width: @pct%"></span>

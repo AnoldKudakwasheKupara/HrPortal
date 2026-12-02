@@ -19,7 +19,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@(Model.AllStaff ? "Weekly Progress" : "My Team's Weekly Reports")</h2>
+            <h1>@(Model.AllStaff ? "Weekly Progress" : "My Team's Weekly Reports")</h1>
             <p>
                 Week of @Model.WeekStart.ToString("d MMM") &ndash; @Model.WeekEnd.ToString("d MMM yyyy").
                 @(Model.AllStaff ? "Everybody who can sign in, by department." : "The people who report to you.")
@@ -95,10 +95,10 @@
         <section class="panel-card mb-3">
 
             <div class="panel-head-split">
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-sitemap" aria-hidden="true"></i> @department.Key
                     <span class="tab-count">@department.Count()</span>
-                </h3>
+                </h2>
                 <span class="text-muted small">
                     @department.Count(r => r.Progress == WeeklyProgress.Submitted) of @department.Count() submitted
                 </span>

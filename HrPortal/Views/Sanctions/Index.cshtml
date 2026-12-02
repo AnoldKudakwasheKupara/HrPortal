@@ -18,7 +18,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Sanctions Screening</h2>
+            <h1>Sanctions Screening</h1>
             <p>
                 Upload the document from the FIU. The portal compares it with the previous
                 one, tells you which names were added or removed, and checks that nobody
@@ -75,9 +75,9 @@
 
     <section class="panel-card mb-3" id="sanctions-start">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-file-shield" aria-hidden="true"></i> Check a New Document
-        </h3>
+        </h2>
 
         <form id="sanctions-form" autocomplete="off">
 
@@ -131,14 +131,14 @@
              data-screen-url="@Url.Action("Screen")"
              data-result-url="@Url.Action("Result", new { id = 0 })">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-gears" aria-hidden="true"></i> Working Through It
-        </h3>
+        </h2>
 
         <ol class="sanctions-steps list-unstyled mb-0" data-steps></ol>
 
         <div class="sanctions-summary mt-3" data-summary hidden>
-            <h3 class="h5">What was found</h3>
+            <h2 class="h5">What was found</h2>
             <ul class="mb-3" data-findings></ul>
             <a class="btn btn-gold" data-result-link href="#">See the full results</a>
             <button type="button" class="btn btn-outline-secondary ms-2" onclick="location.reload()">Check another document</button>
@@ -148,10 +148,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Earlier Comparisons
             <span class="tab-count">@Model.Count</span>
-        </h3>
+        </h2>
 
         @if (Model.Count == 0)
         {

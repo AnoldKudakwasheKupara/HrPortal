@@ -36,7 +36,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@ViewData["Title"]</h2>
+            <h1>@ViewData["Title"]</h1>
             <p>
                 @(isSupervisor
                     ? "Applications from the people who report to you. Approving sends the application on to " + Brand.Current.TheDirector + "."
@@ -78,11 +78,11 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas @(settled ? "fa-box-archive" : "fa-inbox")" aria-hidden="true"></i>
             @(settled ? "Decided" : "Waiting for You")
             <span class="tab-count">@Model.Count</span>
-        </h3>
+        </h2>
 
         @if (!Model.Any())
         {

@@ -27,10 +27,10 @@
     <div class="page-head">
 
         <div>
-            <h2>
+            <h1>
                 @(personal && !owns ? who + ": " : "")
                 Week of @Model.PeriodStart.ToString("d MMM") &ndash; @Model.PeriodEnd.ToString("d MMM yyyy")
-            </h2>
+            </h1>
             <p>@who@(Model.Employee?.Department == null ? "" : $", {Model.Employee.Department.Name}")</p>
         </div>
 
@@ -80,9 +80,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-align-left" aria-hidden="true"></i> @(personal ? "Summary of the Week" : "Executive Overview")
-                </h3>
+                </h2>
 
                 @if (!string.IsNullOrWhiteSpace(Model.ExecutiveOverview))
                 {
@@ -103,9 +103,9 @@
                 <section class="panel-card mb-3">
 
                     <div class="panel-head-split">
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <span class="tab-count">@((n + 1).ToString("00"))</span> @s.Heading
-                        </h3>
+                        </h2>
 
                         @if (WeeklyReportPdfService.StatusLabel(s.WorkstreamStatus) is string label)
                         {
@@ -137,9 +137,9 @@
 
             <section class="panel-card mb-4">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <span class="tab-count">@nextNumber.ToString("00")</span> Priorities for Next Week
-                </h3>
+                </h2>
 
                 @if (priorities.Any())
                 {
@@ -171,9 +171,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-bolt" aria-hidden="true"></i> What Happens Next
-                    </h3>
+                    </h2>
 
                     <p class="small text-muted">
                         @if (!submitted)
@@ -216,9 +216,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Report Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>By</dt>

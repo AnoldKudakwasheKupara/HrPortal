@@ -17,7 +17,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Public Holidays</h2>
+            <h1>Public Holidays</h1>
             <p>
                 Days leave is not counted against. A holiday falling on a weekday is taken out of any
                 leave request covering it.
@@ -113,10 +113,10 @@
 
         <div class="panel-head-split">
 
-            <h3 class="panel-head">
+            <h2 class="panel-head">
                 <i class="fas fa-calendar-check" aria-hidden="true"></i> Holidays in @year
                 <span class="tab-count">@all.Count</span>
-            </h3>
+            </h2>
 
             <form asp-action="CopyToNextYear" method="post">
                 <input type="hidden" name="year" value="@year" />

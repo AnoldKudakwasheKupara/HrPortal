@@ -10,7 +10,7 @@
 
     <div class="page-head">
         <div>
-            <h2>My Forms</h2>
+            <h1>My Forms</h1>
             <p>
                 Fill in and sign the funeral cover and pension forms here. HR checks them and sends the
                 provider their own form, filled in.
@@ -38,10 +38,10 @@
 
                 <section class="panel-card h-100">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas @(kind == ProviderFormKind.Minerva ? "fa-piggy-bank" : "fa-people-roof")" aria-hidden="true"></i>
                         @ProviderFormRules.Title(kind)
-                    </h3>
+                    </h2>
 
                     <p class="text-muted">
                         @(kind == ProviderFormKind.Minerva
@@ -66,10 +66,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-file-signature" aria-hidden="true"></i> Forms You Have Started
             <span class="tab-count">@Model.Count</span>
-        </h3>
+        </h2>
 
         @if (!Model.Any())
         {

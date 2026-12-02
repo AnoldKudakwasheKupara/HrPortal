@@ -16,7 +16,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@p.Title</h2>
+            <h1>@p.Title</h1>
             <p>
                 Version @p.Version@(string.IsNullOrWhiteSpace(p.Reference) ? "" : $", {p.Reference}")
                 @if (overdue)
@@ -68,9 +68,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-scale-balanced" aria-hidden="true"></i> What It Says
-                </h3>
+                </h2>
 
                 <p class="pre-line mb-3">@(string.IsNullOrWhiteSpace(p.Summary) ? "No summary was written. Open the document itself." : p.Summary)</p>
 
@@ -107,9 +107,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Where It Stands
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -174,10 +174,10 @@
 
                     <div class="panel-head-split">
 
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <i class="fas fa-users" aria-hidden="true"></i> Who Has Read It
                             <span class="tab-count">@Model.AcknowledgedCount of @Model.ActiveStaff</span>
-                        </h3>
+                        </h2>
 
                         @if (p.RequiresAcknowledgement)
                         {
@@ -245,9 +245,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Read and Confirm
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
 
@@ -304,9 +304,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Policy Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Version</dt>

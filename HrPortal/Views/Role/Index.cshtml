@@ -15,7 +15,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Role Management</h2>
+            <h1>Role Management</h1>
             <p>Manage system roles and user assignments. Administrator and Employee hold at every company; the other roles, and their counts here, are for @ViewBag.CompanyName.</p>
         </div>
 
@@ -71,10 +71,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-user-shield" aria-hidden="true"></i> System Roles
             <span class="tab-count">@shown.Count</span>
-        </h3>
+        </h2>
 
         <partial name="_ListToolbar" model='new ListToolbarModel(null, search, "Search roles...")' />
 

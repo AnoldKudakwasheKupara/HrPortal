@@ -33,6 +33,58 @@
 
     apply(read());
 
+    var sizeKey = "portal-text-size";
+    var sizes = ["normal", "large", "larger"];
+
+    function readSize() {
+        try {
+            var size = window.localStorage.getItem(sizeKey);
+
+            return sizes.indexOf(size) >= 0 ? size : "normal";
+        } catch (e) {
+            return "normal";
+        }
+    }
+
+    function applySize(size) {
+        if (size === "normal") {
+            root.removeAttribute("data-text-size");
+        } else {
+            root.setAttribute("data-text-size", size);
+        }
+    }
+
+    applySize(readSize());
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var sizeButtons = Array.prototype.slice.call(
+            document.querySelectorAll("[data-text-size-option]"));
+
+        function markSize(current) {
+            sizeButtons.forEach(function (button) {
+                button.setAttribute("aria-pressed",
+                    button.getAttribute("data-text-size-option") === current ? "true" : "false");
+            });
+        }
+
+        markSize(readSize());
+
+        sizeButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var size = button.getAttribute("data-text-size-option");
+
+                applySize(size);
+                markSize(size);
+
+                try {
+                    window.localStorage.setItem(sizeKey, size);
+                } catch (e) {
+                    return;
+                }
+            });
+        });
+    });
+
     document.addEventListener("DOMContentLoaded", function () {
         var buttons = Array.prototype.slice.call(
             document.querySelectorAll("#themeToggle, [data-theme-toggle]"));

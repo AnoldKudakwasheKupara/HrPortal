@@ -13,7 +13,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@fullName</h2>
+            <h1>@fullName</h1>
             <p>@Model.EmployeeNumber@(string.IsNullOrWhiteSpace(Model.JobTitle) ? "" : ", " + Model.JobTitle)</p>
         </div>
 
@@ -42,9 +42,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-id-badge" aria-hidden="true"></i> Employment Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -132,7 +132,7 @@
                 @if (!Model.IsActive && !string.IsNullOrWhiteSpace(Model.LeavingReason))
                 {
                     <div class="panel-block">
-                        <h4><i class="fas fa-door-open" aria-hidden="true"></i> Reason for Leaving</h4>
+                        <h3><i class="fas fa-door-open" aria-hidden="true"></i> Reason for Leaving</h3>
                         <p class="pre-line">@Model.LeavingReason</p>
                     </div>
                 }
@@ -141,9 +141,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-user" aria-hidden="true"></i> Personal Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -206,14 +206,14 @@
                 @if (seesPersonal)
                 {
                     <div class="panel-block">
-                        <h4><i class="fas fa-house" aria-hidden="true"></i> Home Address</h4>
+                        <h3><i class="fas fa-house" aria-hidden="true"></i> Home Address</h3>
                         <p class="pre-line">@(string.IsNullOrWhiteSpace(Model.Address) ? "Not recorded" : Model.Address)</p>
                     </div>
                 }
                 else
                 {
                     <div class="panel-block">
-                        <h4><i class="fas fa-house" aria-hidden="true"></i> Home Address and Next of Kin</h4>
+                        <h3><i class="fas fa-house" aria-hidden="true"></i> Home Address and Next of Kin</h3>
                         <partial name="_HrOnly" />
                     </div>
                 }
@@ -225,9 +225,9 @@
                 <section class="panel-card mb-3">
 
                     <div class="panel-head-split">
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <i class="fas fa-people-roof" aria-hidden="true"></i> Next of Kin
-                        </h3>
+                        </h2>
                         @if (Model.NextOfKinConfirmedAt == null)
                         {
                             <span class="status-badge badge-amber">Not confirmed by the employee</span>
@@ -318,9 +318,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
 
@@ -358,9 +358,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Account
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Status</dt>

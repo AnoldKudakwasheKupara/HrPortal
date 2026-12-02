@@ -10,7 +10,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.Name</h2>
+            <h1>@Model.Name</h1>
             <p>@(Model.Description ?? "Department details")</p>
         </div>
 
@@ -39,9 +39,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-sitemap" aria-hidden="true"></i> Department Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-align-left" aria-hidden="true"></i> Description</h4>
+                    <h3><i class="fas fa-align-left" aria-hidden="true"></i> Description</h3>
                     <p class="pre-line">@(Model.Description ?? "No description provided.")</p>
                 </div>
 
@@ -71,10 +71,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-users" aria-hidden="true"></i> Employees in This Department
                     <span class="tab-count">@Model.Employees.Count</span>
-                </h3>
+                </h2>
 
                 @if (!Model.Employees.Any())
                 {
@@ -134,9 +134,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">
@@ -151,9 +151,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Department Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Status</dt>

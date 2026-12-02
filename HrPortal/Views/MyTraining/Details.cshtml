@@ -12,7 +12,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@course.Title</h2>
+            <h1>@course.Title</h1>
             <p>Assigned @Model.AssignedAt.ToString("d MMM yyyy")</p>
         </div>
 
@@ -55,9 +55,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-chalkboard-user" aria-hidden="true"></i> Course Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -114,7 +114,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-align-left" aria-hidden="true"></i> Description</h4>
+                    <h3><i class="fas fa-align-left" aria-hidden="true"></i> Description</h3>
                     <p class="pre-line">@(course.Description ?? "No description provided.")</p>
                 </div>
 
@@ -122,10 +122,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-file-lines" aria-hidden="true"></i> Course Materials
                     <span class="tab-count">@course.Materials.Count</span>
-                </h3>
+                </h2>
 
                 @if (!course.Materials.Any())
                 {
@@ -181,9 +181,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> What Happens Next
-                </h3>
+                </h2>
 
                 @if (Model.IsCompleted)
                 {
@@ -219,9 +219,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Training Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Status</dt>

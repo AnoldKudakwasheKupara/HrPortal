@@ -15,7 +15,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Choose the Columns</h2>
+            <h1>Choose the Columns</h1>
             <p>
                 The headings in <strong>@list.OriginalFileName</strong> were not all recognised. Say which
                 column holds which detail. A name is needed: a full name, a company name, or first and
@@ -34,9 +34,9 @@
 
     <section class="panel-card mb-3">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-table" aria-hidden="true"></i> The File's First Rows
-        </h3>
+        </h2>
 
         <div class="table-responsive">
             <table class="table table-sm mb-0">
@@ -66,9 +66,9 @@
 
     <section class="panel-card mb-4" style="max-width: 760px;">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-table-columns" aria-hidden="true"></i> Which Column Is Which
-        </h3>
+        </h2>
 
         <form asp-action="Columns" asp-route-id="@list.Id" method="post">
             @foreach (var field in Enum.GetValues<ClientField>())

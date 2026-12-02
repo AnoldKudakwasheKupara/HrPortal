@@ -26,7 +26,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Document Repository</h2>
+            <h1>Document Repository</h1>
             <p>The organisation's shared documents: forms, templates, handbooks and procedures.</p>
         </div>
 
@@ -99,10 +99,10 @@
     {
         <section class="panel-card mb-3">
 
-            <h3 class="panel-head">
+            <h2 class="panel-head">
                 <i class="fas fa-folder-tree" aria-hidden="true"></i> Folders
                 <span class="tab-count">@folders.Count</span>
-            </h3>
+            </h2>
 
             <div class="row g-3">
                 @foreach (var folder in folders)
@@ -164,10 +164,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-file-lines" aria-hidden="true"></i> Documents
             <span class="tab-count">@Model.TotalCount</span>
-        </h3>
+        </h2>
 
         @if (!Model.Items.Any())
         {

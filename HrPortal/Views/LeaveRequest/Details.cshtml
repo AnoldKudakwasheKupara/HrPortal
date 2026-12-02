@@ -14,7 +14,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.RequestNumber</h2>
+            <h1>@Model.RequestNumber</h1>
             <p>@Model.Employee.FirstName @Model.Employee.LastName, @Model.LeaveType.Name, @dates</p>
         </div>
 
@@ -39,9 +39,9 @@
             <section class="panel-card mb-3">
 
                 <div class="panel-head-split">
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-calendar-days" aria-hidden="true"></i> Request Details
-                    </h3>
+                    </h2>
                     <partial name="_LeaveStatusBadge" model="Model.Status" />
                 </div>
 
@@ -75,7 +75,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-comment" aria-hidden="true"></i> Reason</h4>
+                    <h3><i class="fas fa-comment" aria-hidden="true"></i> Reason</h3>
                     <p class="pre-line">@(Model.Reason ?? "No reason given.")</p>
                 </div>
 
@@ -85,9 +85,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> History
-                </h3>
+                </h2>
 
                 <partial name="_Timeline" model="Timeline.Of(Model.History)" />
 
@@ -99,9 +99,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Request Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Request No.</dt>

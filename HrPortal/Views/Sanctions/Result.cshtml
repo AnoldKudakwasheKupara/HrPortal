@@ -30,7 +30,7 @@
 
     <div class="page-head">
         <div>
-            <h2>@R.ReviewNumber</h2>
+            <h1>@R.ReviewNumber</h1>
             <p>
                 @R.CreatedAt.ToLocalTime().ToString("d MMM yyyy HH:mm") by @R.CreatedByName
             </p>
@@ -79,7 +79,7 @@
     }
 
     <section class="panel-card mb-3">
-        <h3 class="panel-head"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> What Was Found</h3>
+        <h2 class="panel-head"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> What Was Found</h2>
         <div>
             <div class="sanctions-tally mb-3">
                 @if (compared)
@@ -108,7 +108,7 @@
         {
             <div class="col-lg-6">
                 <section class="panel-card h-100">
-                    <h3 class="panel-head"><i class="fas fa-file-pdf" aria-hidden="true"></i> @heading</h3>
+                    <h2 class="panel-head"><i class="fas fa-file-pdf" aria-hidden="true"></i> @heading</h2>
                     <div>
                         @if (document == null)
                         {
@@ -149,7 +149,7 @@
     @if (compared)
     {
         <section class="panel-card mb-3">
-            <h3 class="panel-head"><i class="fas fa-code-compare" aria-hidden="true"></i> What Changed</h3>
+            <h2 class="panel-head"><i class="fas fa-code-compare" aria-hidden="true"></i> What Changed</h2>
             <div>
 
                 <div class="sanctions-tally mb-3">
@@ -229,7 +229,7 @@
 
     <section class="panel-card mb-3" id="needs-decision">
         <div class="panel-head-split">
-            <h3 class="panel-head"><i class="fas fa-gavel" aria-hidden="true"></i> Needs Your Decision</h3>
+            <h2 class="panel-head"><i class="fas fa-gavel" aria-hidden="true"></i> Needs Your Decision</h2>
             <div class="d-flex align-items-center gap-2">
                 <span class="badge @(outstanding.Any() ? "bg-warning text-dark" : "bg-success")">@outstanding.Count</span>
                 @if (!finalised)
@@ -291,7 +291,7 @@
     }
 
     <section class="panel-card mb-4">
-        <h3 class="panel-head"><i class="fas fa-stamp" aria-hidden="true"></i> Finalise</h3>
+        <h2 class="panel-head"><i class="fas fa-stamp" aria-hidden="true"></i> Finalise</h2>
         <div>
             @if (finalised)
             {

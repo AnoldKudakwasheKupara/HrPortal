@@ -17,7 +17,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.ApplicationNumber</h2>
+            <h1>@Model.ApplicationNumber</h1>
             <p>@Model.Employee.FirstName @Model.Employee.LastName, @(Model.Employee.Department?.Name ?? "--")</p>
         </div>
 
@@ -52,9 +52,9 @@
             <section class="panel-card mb-3">
 
                 <div class="panel-head-split">
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-hand-holding-dollar" aria-hidden="true"></i> Application Details
-                    </h3>
+                    </h2>
                     <partial name="_LoanStatusBadge" model="Model.Status" />
                 </div>
 
@@ -123,7 +123,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-bullseye" aria-hidden="true"></i> Purpose</h4>
+                    <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Purpose</h3>
                     <p class="pre-line">@Model.Purpose</p>
                 </div>
 
@@ -131,10 +131,10 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-paperclip" aria-hidden="true"></i> Receipts and Quotations
                     <span class="tab-count">@Model.Attachments.Count</span>
-                </h3>
+                </h2>
 
                 @if (!Model.Attachments.Any())
                 {
@@ -167,9 +167,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> History
-                </h3>
+                </h2>
 
                 <partial name="_Timeline" model="Timeline.Of(Model.History)" />
 
@@ -183,9 +183,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-gavel" aria-hidden="true"></i> Supervisor Approval
-                    </h3>
+                    </h2>
 
                     <form method="post">
 
@@ -216,9 +216,9 @@
             {
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-stamp" aria-hidden="true"></i> Sanction This Loan
-                    </h3>
+                    </h2>
 
                     <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
 
@@ -257,9 +257,9 @@
 
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-reply" aria-hidden="true"></i> Or Send It Back
-                    </h3>
+                    </h2>
 
                     <form asp-action="Return" asp-route-id="@Model.Id" method="post" class="mb-3">
                         <label for="returnComment" class="form-label">Return for changes</label>
@@ -287,9 +287,9 @@
             @if (!asSupervisor && !awaiting)
             {
                 <section class="panel-card mb-3">
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-gavel" aria-hidden="true"></i> Decision
-                    </h3>
+                    </h2>
                     <p class="small text-muted mb-0">
                         This application is not waiting on you. It is currently
                         <partial name="_LoanStatusBadge" model="Model.Status" />
@@ -299,9 +299,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Application Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Application No.</dt>

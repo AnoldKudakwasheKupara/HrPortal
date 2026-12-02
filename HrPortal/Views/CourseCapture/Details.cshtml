@@ -37,7 +37,7 @@
         </span>
 
         <div>
-            <h2>@Model.ApplicationNumber</h2>
+            <h1>@Model.ApplicationNumber</h1>
             <p>@Model.ProgramIntended, captured as approved on @name's behalf</p>
         </div>
 
@@ -102,9 +102,9 @@
 
                     <section class="panel-card mb-3">
 
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <i class="fas fa-briefcase" aria-hidden="true"></i> Application Details
-                        </h3>
+                        </h2>
 
                         <div class="facts">
 
@@ -181,12 +181,12 @@
                         </div>
 
                         <div class="panel-block">
-                            <h4><i class="fas fa-bullseye" aria-hidden="true"></i> Justification and Relevance</h4>
+                            <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Justification and Relevance</h3>
                             <p class="pre-line">@Model.Justification</p>
                         </div>
 
                         <div class="panel-block">
-                            <h4><i class="fas fa-file-signature" aria-hidden="true"></i> Pledge</h4>
+                            <h3><i class="fas fa-file-signature" aria-hidden="true"></i> Pledge</h3>
                             <p>
                                 <em>
                                     @(Model.PledgedAt == null
@@ -204,9 +204,9 @@
 
                             <section class="panel-card h-100">
 
-                                <h3 class="panel-head">
+                                <h2 class="panel-head">
                                     <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Application History
-                                </h3>
+                                </h2>
 
                                 <partial name="_Timeline" model="Timeline.Of(history.Take(4))" />
 
@@ -225,9 +225,9 @@
 
                             <section class="panel-card h-100">
 
-                                <h3 class="panel-head">
+                                <h2 class="panel-head">
                                     <i class="fas fa-file-lines" aria-hidden="true"></i> Documents <span class="tab-count">1</span>
-                                </h3>
+                                </h2>
 
                                 <partial name="_CapturedDocument" model="Model" />
 
@@ -245,9 +245,9 @@
 
                 <div class="tab-pane fade" id="documents" role="tabpanel">
                     <section class="panel-card">
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <i class="fas fa-file-lines" aria-hidden="true"></i> Documents
-                        </h3>
+                        </h2>
                         <partial name="_CapturedDocument" model="Model" />
                     </section>
                 </div>
@@ -255,9 +255,9 @@
                 <div class="tab-pane fade" id="related" role="tabpanel">
                     <section class="panel-card">
 
-                        <h3 class="panel-head">
+                        <h2 class="panel-head">
                             <i class="fas fa-link" aria-hidden="true"></i> @name's other course applications
-                        </h3>
+                        </h2>
 
                         @if (!related.Any())
                         {
@@ -310,9 +310,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="action-list">
 
@@ -347,9 +347,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-user" aria-hidden="true"></i> Applicant Summary
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Name</dt>
@@ -366,9 +366,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Application Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Application No.</dt>

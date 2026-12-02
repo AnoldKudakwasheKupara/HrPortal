@@ -32,6 +32,16 @@
             <span data-theme-label>Dark mode</span>
         </button>
 
+        <div class="account-sheet-item text-size-row">
+            <i class="fas fa-text-height" aria-hidden="true"></i>
+            <span id="text-size-label">Text size</span>
+            <div class="text-size-options" role="group" aria-labelledby="text-size-label">
+                <button type="button" data-text-size-option="normal" aria-pressed="true" aria-label="Normal text">A</button>
+                <button type="button" data-text-size-option="large" aria-pressed="false" aria-label="Large text">A</button>
+                <button type="button" data-text-size-option="larger" aria-pressed="false" aria-label="Largest text">A</button>
+            </div>
+        </div>
+
         <form asp-area="Identity"
               asp-page="/Account/Logout"
               asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"

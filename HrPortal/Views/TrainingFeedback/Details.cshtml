@@ -12,7 +12,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.TrainingAssignment.TrainingCourse.Title</h2>
+            <h1>@Model.TrainingAssignment.TrainingCourse.Title</h1>
             <p>Feedback from @employee.FirstName @employee.LastName</p>
         </div>
 
@@ -34,9 +34,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-comment-dots" aria-hidden="true"></i> Feedback Details
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-quote-left" aria-hidden="true"></i> Comments</h4>
+                    <h3><i class="fas fa-quote-left" aria-hidden="true"></i> Comments</h3>
                     <p class="pre-line">@(Model.Comments ?? "No comments given.")</p>
                 </div>
 
@@ -75,9 +75,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">
@@ -90,9 +90,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Feedback Information
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Submitted</dt>

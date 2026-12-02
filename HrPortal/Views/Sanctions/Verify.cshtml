@@ -12,7 +12,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Verify a Report</h2>
+            <h1>Verify a Report</h1>
             <p>
                 Upload a sanctions screening report you have been given. The portal works out
                 its SHA-256 fingerprint and checks it against the fingerprint it kept for every
@@ -36,9 +36,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-fingerprint" aria-hidden="true"></i> Check a Report
-                </h3>
+                </h2>
 
                 <form asp-action="Verify" method="post" enctype="multipart/form-data">
                     <div class="mb-3">
@@ -63,9 +63,9 @@
 
                 <section class="panel-card mb-3">
 
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-shield-halved" aria-hidden="true"></i> Result
-                    </h3>
+                    </h2>
 
                     @if (verdict == ReportVerdict.Genuine)
                     {

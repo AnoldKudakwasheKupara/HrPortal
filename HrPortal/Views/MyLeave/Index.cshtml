@@ -33,7 +33,7 @@
         </span>
 
         <div>
-            <h2>My Leave</h2>
+            <h1>My Leave</h1>
             <p>
                 @(Model.Balances.Any()
                     ? "Your leave balances and the requests you have made."
@@ -105,9 +105,9 @@
     {
         <section class="panel-card mb-4">
 
-            <h3 class="panel-head">
+            <h2 class="panel-head">
                 <i class="fas fa-scale-balanced" aria-hidden="true"></i> My Balances for @year
-            </h3>
+            </h2>
 
             <div class="balance-grid">
 
@@ -163,9 +163,9 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-clipboard-list" aria-hidden="true"></i> My Requests
-        </h3>
+        </h2>
 
         <partial name="_ListTabs" model="new ListTabsModel(tabs, Model.Show)" />
 

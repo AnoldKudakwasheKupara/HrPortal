@@ -15,7 +15,7 @@
     <div class="page-head">
 
         <div>
-            <h2>@Model.DeviceModel</h2>
+            <h1>@Model.DeviceModel</h1>
             <p>@(holderName ?? "Unassigned")@(string.IsNullOrWhiteSpace(Model.Company) ? "" : ", " + Model.Company)</p>
         </div>
 
@@ -46,9 +46,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-laptop" aria-hidden="true"></i> Device
-                </h3>
+                </h2>
 
                 <div class="facts">
 
@@ -120,7 +120,7 @@
                 </div>
 
                 <div class="panel-block">
-                    <h4><i class="fas fa-note-sticky" aria-hidden="true"></i> Notes / Issues</h4>
+                    <h3><i class="fas fa-note-sticky" aria-hidden="true"></i> Notes / Issues</h3>
                     <p class="pre-line">@(string.IsNullOrWhiteSpace(Model.Notes) ? "Nothing recorded against this machine." : Model.Notes)</p>
                 </div>
 
@@ -129,10 +129,10 @@
             <section class="panel-card mb-3">
 
                 <div class="panel-head-split">
-                    <h3 class="panel-head">
+                    <h2 class="panel-head">
                         <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> Maintenance
                         <span class="tab-count">@maintenance.Count</span>
-                    </h3>
+                    </h2>
                     <a class="btn btn-sm btn-outline-secondary" asp-controller="AssetMaintenance" asp-action="Create" asp-route-assetId="@Model.Id">
                         <i class="fas fa-plus" aria-hidden="true"></i> Schedule maintenance
                     </a>
@@ -227,9 +227,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-bolt" aria-hidden="true"></i> Actions
-                </h3>
+                </h2>
 
                 <div class="d-grid gap-2">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">
@@ -247,9 +247,9 @@
 
             <section class="panel-card mb-3">
 
-                <h3 class="panel-head">
+                <h2 class="panel-head">
                     <i class="fas fa-circle-info" aria-hidden="true"></i> Assignment
-                </h3>
+                </h2>
 
                 <dl class="info-list">
                     <dt>Held by</dt>

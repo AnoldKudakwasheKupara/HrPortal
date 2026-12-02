@@ -33,7 +33,7 @@
     <div class="page-head">
 
         <div>
-            <h2>Privacy Notice Readers</h2>
+            <h1>Privacy Notice Readers</h1>
             <p>
                 Who has confirmed reading the notice dated
                 @HrPortal.Services.PrivacyNoticeService.VersionDate.ToString("d MMMM yyyy"):
@@ -78,10 +78,10 @@
 
     <section class="panel-card mb-4">
 
-        <h3 class="panel-head">
+        <h2 class="panel-head">
             <i class="fas fa-user-lock" aria-hidden="true"></i> Readers
             <span class="tab-count">@shown.Count</span>
-        </h3>
+        </h2>
 
         <partial name="_ListToolbar" model='new ListToolbarModel(new ListTabsModel(tabs, show), search, "Search name or department...")' />
 
