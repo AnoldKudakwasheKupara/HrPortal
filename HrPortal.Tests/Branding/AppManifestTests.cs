@@ -42,13 +42,37 @@ namespace HrPortal.Tests.Branding
             var manifest = Of(new Brand());
 
             Assert.Equal("standalone", manifest.GetProperty("display").GetString());
-            Assert.Equal("/", manifest.GetProperty("start_url").GetString());
+            Assert.Equal("/?source=app", manifest.GetProperty("start_url").GetString());
 
             var icons = manifest.GetProperty("icons").EnumerateArray().ToList();
 
             Assert.Contains(icons, i => i.GetProperty("sizes").GetString() == "192x192");
             Assert.Contains(icons, i => i.GetProperty("sizes").GetString() == "512x512");
             Assert.Contains(icons, i => i.GetProperty("purpose").GetString() == "maskable");
+        }
+
+        [Theory]
+        [InlineData("?source=app", true)]
+        [InlineData("", false)]
+        public async Task The_app_opens_on_the_sign_in_form_and_the_website_on_the_introduction(string query, bool signIn)
+        {
+            var home = new HrPortal.Controllers.HomeController(null!, null!, null!)
+            {
+                ControllerContext = new Microsoft.AspNetCore.Mvc.ControllerContext
+                {
+                    HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext
+                    {
+                        Request = { QueryString = new Microsoft.AspNetCore.Http.QueryString(query) }
+                    }
+                }
+            };
+
+            var result = await home.Index();
+
+            if (signIn)
+                Assert.Equal("/Identity/Account/Login", Assert.IsType<Microsoft.AspNetCore.Mvc.LocalRedirectResult>(result).Url);
+            else
+                Assert.Equal("Landing", Assert.IsType<Microsoft.AspNetCore.Mvc.ViewResult>(result).ViewName);
         }
 
         [Theory]

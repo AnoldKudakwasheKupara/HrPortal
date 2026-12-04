@@ -27,7 +27,14 @@ namespace HrPortal.Controllers
         public async Task<IActionResult> Index()
         {
             if (User.Identity?.IsAuthenticated != true)
+            {
+                // The installed app opens straight on the sign-in form;
+                // the company introduction is for the website only.
+                if (Request.Query["source"] == "app")
+                    return LocalRedirect("/Identity/Account/Login");
+
                 return View("Landing");
+            }
 
             if ((await _currentUser.GetEmployeeAsync()) is { OnboardingCompletedAt: null })
                 return RedirectToAction("Index", "Welcome");

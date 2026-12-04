@@ -21,7 +21,7 @@ namespace HrPortal.Services
             name = brand.PortalName,
             short_name = brand.PortalName,
             description = $"The {brand.ShortName} staff portal: leave, loans, courses, forms and notifications.",
-            start_url = "/",
+            start_url = "/?source=app",
             scope = "/",
             display = "standalone",
             orientation = "portrait",

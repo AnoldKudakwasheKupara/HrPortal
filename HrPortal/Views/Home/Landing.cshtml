@@ -114,3 +114,14 @@
 </section>
 
 <partial name="@Brand.Current.AboutPartial" optional="true" />
+
+@section Head {
+    <script>
+        // Opened from the installed app (or after signing out in it):
+        // go straight to the sign-in form, without the introduction.
+        if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+            document.documentElement.style.visibility = "hidden";
+            window.location.replace("@Url.Page("/Account/Login", new { area = "Identity" })");
+        }
+    </script>
+}

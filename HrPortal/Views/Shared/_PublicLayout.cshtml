@@ -8,6 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content(Brand.Current.Asset("icon-32.png"))" />
     <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content(Brand.Current.Asset("icon-512.png"))" />
     <partial name="_AppHead" />
+    @await RenderSectionAsync("Head", required: false)
 
     <link rel="stylesheet" href="~/fonts/montserrat/montserrat.css" asp-append-version="true" />
 
