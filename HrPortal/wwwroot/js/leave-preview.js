@@ -15,6 +15,7 @@
     var balance = box.querySelector("[data-preview-balance]");
     var problem = box.querySelector("[data-preview-problem]");
     var away = box.querySelector("[data-preview-away]");
+    var holidays = box.querySelector("[data-preview-holidays]");
     var waiting = null;
     var asked = 0;
 
@@ -56,6 +57,18 @@
             } else {
                 balance.textContent = plural(reply.after, "day") + " left after this.";
             }
+        }
+
+        var off = reply.holidays || [];
+        holidays.hidden = off.length === 0;
+
+        if (off.length === 1) {
+            holidays.querySelector("span").textContent = "You have selected " + off[0].date + " (" + off[0].name +
+                "), which is a public holiday. Kindly note it will not be deducted from your leave days.";
+        } else if (off.length > 1) {
+            holidays.querySelector("span").textContent = "Your dates include " + off.length + " public holidays: " +
+                off.map(function (h) { return h.date + " (" + h.name + ")"; }).join(", ") +
+                ". Kindly note they will not be deducted from your leave days.";
         }
 
         var names = reply.away || [];

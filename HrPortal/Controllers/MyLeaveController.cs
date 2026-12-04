@@ -168,6 +168,18 @@ namespace HrPortal.Controllers
                 .Take(8)
                 .ToListAsync();
 
+            // Public holidays on weekdays inside the dates: they are not
+            // counted, and saying so reassures the person applying.
+            var holidays = (await _context.PublicHolidays
+                    .AsNoTracking()
+                    .Where(h => h.Date >= start.Value.Date && h.Date <= end.Value.Date)
+                    .OrderBy(h => h.Date)
+                    .Select(h => new { h.Date, h.Name })
+                    .ToListAsync())
+                .Where(h => h.Date.DayOfWeek != DayOfWeek.Saturday && h.Date.DayOfWeek != DayOfWeek.Sunday)
+                .Select(h => new { date = h.Date.ToString("ddd d MMM"), name = h.Name })
+                .ToList();
+
             decimal? left = held == null ? null : held.RemainingDays + own;
 
             return Json(new
@@ -177,7 +189,8 @@ namespace HrPortal.Controllers
                 left,
                 after = left == null ? (decimal?)null : left - check.NumberOfDays,
                 problems = check.Errors.Select(e => e.Message).ToArray(),
-                away
+                away,
+                holidays
             });
         }
 

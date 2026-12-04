@@ -5088,6 +5088,22 @@ main:has(.policy-reminder) .dash > .install-banner {
     font-size: 0.9rem;
 }
 
+.leave-preview-holiday {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.6rem 0 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    background: var(--success-light);
+    color: #1d6b49;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.leave-preview-holiday i {
+    margin-top: 0.15rem;
+}
+
 .leave-preview-away {
     margin: 0.5rem 0 0;
     padding-top: 0.5rem;

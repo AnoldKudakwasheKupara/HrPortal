@@ -258,3 +258,4 @@ html[data-theme="dark"] .drop-zone-remove:focus-visible { color: #f39191; }
 html[data-theme="dark"] .leave-preview.is-short { background: rgba(180, 83, 9, 0.15); border-color: rgba(180, 83, 9, 0.45); }
 html[data-theme="dark"] .leave-preview.is-blocked { background: rgba(192, 43, 43, 0.15); border-color: rgba(192, 43, 43, 0.45); }
 html[data-theme="dark"] .leave-preview-problem { color: #f19a9a; }
+html[data-theme="dark"] .leave-preview-holiday { background: rgba(35, 132, 91, 0.18); color: #8fe0b9; }
