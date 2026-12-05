@@ -448,6 +448,17 @@ app.UseRateLimiter();
 app.UseRouting();
 
 app.UseAuthentication();
+
+app.Use(async (context, next) =>
+{
+    CompanyScope.EnterUser(int.TryParse(
+        context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var userId)
+            ? userId
+            : null);
+
+    await next();
+});
+
 app.UseAuthorization();
 
 app.MapControllerRoute(

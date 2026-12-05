@@ -17,6 +17,8 @@ namespace HrPortal.Services
 
         private readonly List<Push.PushItem> _pendingPush = new();
 
+        private HashSet<int>? _staffHere;
+
         public NotificationService(
             ApplicationDbContext context,
             IServiceScopeFactory scopeFactory,
@@ -48,7 +50,7 @@ namespace HrPortal.Services
         {
             var company = link == null
                 ? null
-                : companyId ?? (_context.CompanyFilter > 0 ? _context.CompanyFilter : null);
+                : companyId ?? PortalFor(employeeId);
 
             _context.Notifications.Add(
                 new Notification
@@ -66,6 +68,32 @@ namespace HrPortal.Services
                 _pending.Add(new PendingEmail(employeeId, title, message, link, kind, company));
 
             _pendingPush.Add(new Push.PushItem(employeeId, title, message, link, company));
+        }
+
+        /// <summary>
+        /// The portal a notification's link should open on: this one when
+        /// the person works here, otherwise the portal of the company that
+        /// employs them, since that is where they can sign in.
+        /// </summary>
+        private int? PortalFor(int employeeId)
+        {
+            if (_context.CompanyFilter is not int here || here <= 0)
+                return null;
+
+            _staffHere ??= _context.EmployeeCompanies
+                .AsNoTracking()
+                .Where(m => m.CompanyId == here)
+                .Select(m => m.EmployeeId)
+                .ToHashSet();
+
+            if (_staffHere.Contains(employeeId))
+                return here;
+
+            return _context.Employees
+                .AsNoTracking()
+                .Where(e => e.Id == employeeId)
+                .Select(e => (int?)e.HomeCompanyId)
+                .FirstOrDefault() ?? here;
         }
 
         /// <summary>
@@ -175,7 +203,12 @@ namespace HrPortal.Services
                             item.Link,
                             mainBase),
                         item.Kind,
-                        to.HomeKey));
+                        // The email wears the colours of the portal its
+                        // link opens, so an MMC link never arrives in an
+                        // Intellego email.
+                        item.CompanyId is int linked && companyKeys.TryGetValue(linked, out var linkedKey)
+                            ? linkedKey
+                            : to.HomeKey));
                 }
 
                 if (outbound.Count == 0)

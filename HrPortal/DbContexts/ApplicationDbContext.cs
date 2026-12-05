@@ -32,6 +32,12 @@ namespace HrPortal.DbContexts
         public int? CompanyFilter => CompanyScope.Current;
 
         /// <summary>
+        /// The sign-in the request is for. Requests from the people they
+        /// supervise stay visible to them whichever company employs them.
+        /// </summary>
+        public int? SupervisorFilter => CompanyScope.SignedInUser;
+
+        /// <summary>
         /// The people who work for the company whose portal this is.
         /// Staff lists, pickers and counts start here; looking somebody
         /// up who acted on a record, or the person signed in, does not,
@@ -369,7 +375,8 @@ namespace HrPortal.DbContexts
 
             builder.Entity<LeaveRequest>().HasQueryFilter(x =>
                 CompanyFilter == null ||
-                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter));
+                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter) ||
+                (SupervisorFilter != null && x.Employee.Supervisor != null && x.Employee.Supervisor.UserId == SupervisorFilter));
 
             builder.Entity<LeaveBalance>().HasQueryFilter(x =>
                 CompanyFilter == null ||
@@ -381,11 +388,13 @@ namespace HrPortal.DbContexts
 
             builder.Entity<LoanApplication>().HasQueryFilter(x =>
                 CompanyFilter == null ||
-                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter));
+                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter) ||
+                (SupervisorFilter != null && x.Employee.Supervisor != null && x.Employee.Supervisor.UserId == SupervisorFilter));
 
             builder.Entity<CourseApplication>().HasQueryFilter(x =>
                 CompanyFilter == null ||
-                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter));
+                EmployeeCompanies.Any(m => m.EmployeeId == x.EmployeeId && m.CompanyId == CompanyFilter) ||
+                (SupervisorFilter != null && x.Employee.Supervisor != null && x.Employee.Supervisor.UserId == SupervisorFilter));
 
             builder.Entity<ProviderForm>().HasQueryFilter(x =>
                 CompanyFilter == null ||
