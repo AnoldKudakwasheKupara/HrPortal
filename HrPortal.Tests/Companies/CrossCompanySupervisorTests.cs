@@ -17,6 +17,7 @@ namespace HrPortal.Tests.Companies
         private const int Sam = 1;
         private const int Rudo = 2;
         private const int Stranger = 3;
+        private const int Tamara = 4;
 
         private readonly ApplicationDbContext _db;
 
@@ -29,6 +30,8 @@ namespace HrPortal.Tests.Companies
             Add(Sam, Company.IntellegoId, supervisor: null);
             Add(Rudo, Company.MmcId, supervisor: Sam);
             Add(Stranger, Company.MmcId, supervisor: null);
+            Add(Tamara, Company.IntellegoId, supervisor: null);
+            _db.EmployeeCompanies.Add(new EmployeeCompany { EmployeeId = Tamara, CompanyId = Company.MmcId });
 
             _db.LeaveRequests.AddRange(
                 new LeaveRequest { Id = 1, RequestNumber = "LR-1", EmployeeId = Rudo, LeaveTypeId = 1, Status = LeaveRequestStatus.SupervisorReview },
@@ -79,6 +82,27 @@ namespace HrPortal.Tests.Companies
             CompanyScope.EnterUser(100 + Stranger);
 
             Assert.Empty(_db.LeaveRequests.ToList());
+        }
+
+        [Theory]
+        [InlineData(Company.MmcId)]
+        [InlineData(Company.IntellegoId)]
+        public void Somebody_at_both_companies_gets_the_link_of_the_portal_the_request_was_made_on(int portal)
+        {
+            var services = new ServiceCollection().BuildServiceProvider();
+            var notifications = new NotificationService(
+                _db,
+                services.GetRequiredService<IServiceScopeFactory>(),
+                NullLogger<NotificationService>.Instance,
+                new ApproverDirectory(_db, new CompanyService(_db)));
+
+            CompanyScope.Enter(portal);
+
+            notifications.Notify(Tamara, "Leave request awaiting your approval", "LR-1", "/LeaveApproval/Details/1");
+
+            var saved = _db.ChangeTracker.Entries<Notification>().Single().Entity;
+
+            Assert.Equal(portal, saved.CompanyId);
         }
 
         [Fact]
