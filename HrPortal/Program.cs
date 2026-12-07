@@ -189,6 +189,7 @@ if (PortalSwitches.RunsBackgroundJobs(builder.Configuration))
     builder.Services.AddHostedService<DailyReminderWorker>();
 builder.Services.AddScoped<SupervisorService>();
 builder.Services.AddScoped<CompanyService>();
+builder.Services.AddScoped<PortalHandoffService>();
 
 builder.Services.AddScoped<SupervisorQueueService>();
 builder.Services.AddScoped<DashboardService>();

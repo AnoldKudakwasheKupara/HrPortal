@@ -221,6 +221,7 @@ namespace HrPortal.DbContexts
         public DbSet<PushDevice> PushDevices { get; set; }
         public DbSet<Feedback> Feedback { get; set; }
         public DbSet<PageUsage> PageUsage { get; set; }
+        public DbSet<PortalHandoff> PortalHandoffs { get; set; }
         public DbSet<LoanApplicationAttachment> LoanApplicationAttachments { get; set; }
         public DbSet<LoanApplicationHistory> LoanApplicationHistories { get; set; }
 
@@ -1325,6 +1326,15 @@ namespace HrPortal.DbContexts
                 entity.Property(u => u.Page).IsRequired().HasMaxLength(120);
                 entity.Property(u => u.Day).HasColumnType("date");
                 entity.HasIndex(u => new { u.Day, u.CompanyId, u.Page }).IsUnique();
+            });
+
+            builder.Entity<PortalHandoff>(entity =>
+            {
+                entity.HasKey(h => h.Id);
+                entity.Property(h => h.TokenHash).IsRequired().HasMaxLength(64);
+                entity.Property(h => h.ReturnPath).IsRequired().HasMaxLength(500);
+                entity.HasIndex(h => h.TokenHash).IsUnique();
+                entity.HasIndex(h => h.ExpiresAt);
             });
 
             builder.Entity<PushDevice>(entity =>

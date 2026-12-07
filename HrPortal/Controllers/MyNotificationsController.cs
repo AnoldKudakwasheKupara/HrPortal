@@ -13,15 +13,18 @@ namespace HrPortal.Controllers
         private readonly ApplicationDbContext _context;
         private readonly CurrentUserService _currentUser;
         private readonly EmailOptions _email;
+        private readonly PortalHandoffService _handoffs;
 
         public MyNotificationsController(
             ApplicationDbContext context,
             CurrentUserService currentUser,
-            Microsoft.Extensions.Options.IOptions<EmailOptions> email)
+            Microsoft.Extensions.Options.IOptions<EmailOptions> email,
+            PortalHandoffService handoffs)
         {
             _context = context;
             _currentUser = currentUser;
             _email = email.Value;
+            _handoffs = handoffs;
         }
 
         public async Task<IActionResult> Index(string? show, int page = 1)
@@ -93,10 +96,17 @@ namespace HrPortal.Controllers
                         .Select(c => c.Key)
                         .FirstOrDefaultAsync();
 
-                    var there = PortalLinks.For(key, notification.Link, _email.PortalBaseUrl);
+                    var there = PortalLinks.BaseFor(key, _email.PortalBaseUrl);
 
-                    if (there != null && there != notification.Link)
-                        return Redirect(there);
+                    // The other portal has its own sign-in, so carry them
+                    // across with a one-time pass rather than asking for
+                    // their password again.
+                    if (there != null &&
+                        int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var userId))
+                    {
+                        var token = await _handoffs.CreateAsync(userId, company, notification.Link);
+                        return Redirect($"{there}/Session/Handoff?token={Uri.EscapeDataString(token)}");
+                    }
                 }
 
                 return Redirect(notification.Link);
