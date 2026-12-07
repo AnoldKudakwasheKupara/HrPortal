@@ -82,7 +82,11 @@ namespace HrPortal.Controllers
             if (!string.IsNullOrWhiteSpace(notification.Link) &&
                 Url.IsLocalUrl(notification.Link))
             {
-                if (notification.CompanyId is int company && company != _context.CompanyFilter)
+                // Only send somebody to the other company's portal when
+                // they work there and can sign in; otherwise open it on
+                // this one, where a supervisor still sees their reports.
+                if (notification.CompanyId is int company && company != _context.CompanyFilter &&
+                    await _context.EmployeeCompanies.AnyAsync(m => m.EmployeeId == employeeId.Value && m.CompanyId == company))
                 {
                     var key = await _context.Companies
                         .Where(c => c.Id == company)
