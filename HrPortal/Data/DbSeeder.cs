@@ -67,7 +67,9 @@ namespace HrPortal.Data
             "Employee",
             "Compliance Officer",
             "Leave Viewer",
-            "Records Viewer"
+            "Records Viewer",
+            "Asset Viewer",
+            "Leave Calendar Viewer"
         };
 
         public static async Task SeedAdministratorAsync(

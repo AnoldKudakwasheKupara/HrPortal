@@ -25,8 +25,8 @@ namespace HrPortal.Controllers
 
     /// <summary>
     /// Who is away when. Everybody sees their own department's approved
-    /// leave, by name and dates only. HR, directors and the leave and
-    /// records viewers see the whole company and leave still waiting
+    /// leave, by name and dates only. HR, directors and the leave,
+    /// records and leave calendar viewers see the whole company and leave still waiting
     /// for a decision; a supervisor also sees the people who report to
     /// them, waiting leave included.
     /// </summary>
@@ -59,7 +59,8 @@ namespace HrPortal.Controllers
             var last = first.AddMonths(1).AddDays(-1);
 
             var whole = User.IsInRole(Roles.HrOfficer) || User.IsInRole(Roles.Md) ||
-                        User.IsInRole(Roles.LeaveViewer) || User.IsInRole(Roles.RecordsViewer);
+                        User.IsInRole(Roles.LeaveViewer) || User.IsInRole(Roles.RecordsViewer) ||
+                        User.IsInRole(Roles.LeaveCalendarViewer);
 
             var staff = _context.StaffHere.AsNoTracking().Where(e => e.IsActive);
 

@@ -23,9 +23,12 @@
             <p>Servicing, repairs and inspections booked against the machines on the register.</p>
         </div>
 
+        @if (HrPortal.Security.AssetScope.CanChange(User))
+        {
         <a asp-action="Create" class="btn btn-gold">
             <i class="fas fa-plus" aria-hidden="true"></i> Schedule Maintenance
         </a>
+        }
 
     </div>
 
@@ -215,7 +218,9 @@
                                 <td>
                                     <div class="table-actions justify-content-end">
 
-                                        @if (m.Status == MaintenanceStatus.Scheduled)
+                                        @if (HrPortal.Security.AssetScope.CanChange(User))
+                                        {
+                                        if (m.Status == MaintenanceStatus.Scheduled)
                                         {
                                             <form asp-action="Complete" asp-route-id="@m.Id" method="post" class="d-inline">
                                                 <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">
@@ -232,6 +237,7 @@
                                             <i class="fas fa-trash" aria-hidden="true"></i>
                                             <span class="visually-hidden">Delete this maintenance record</span>
                                         </a>
+                                        }
 
                                     </div>
                                 </td>

@@ -32,6 +32,18 @@
         /// </summary>
         public const string RecordsViewer = "Records Viewer";
 
+        /// <summary>
+        /// Sees the company's assets, their maintenance and the IT
+        /// activity log for its staff, but changes nothing.
+        /// </summary>
+        public const string AssetViewer = "Asset Viewer";
+
+        /// <summary>
+        /// Sees everybody's leave on the team calendar, leave still
+        /// waiting for a decision included, but not the applications.
+        /// </summary>
+        public const string LeaveCalendarViewer = "Leave Calendar Viewer";
+
         public const string AdminOnly = Administrator;
 
         public const string AdminOrHr =

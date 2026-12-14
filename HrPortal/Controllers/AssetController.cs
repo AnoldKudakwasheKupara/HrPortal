@@ -1,4 +1,4 @@
-using HrPortal.DbContexts;
+﻿using HrPortal.DbContexts;
 using HrPortal.Entities;
 using HrPortal.Security;
 using HrPortal.Services;
@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HrPortal.Controllers
 {
-    [Authorize(Roles = Roles.AdminOnly)]
+    [Authorize(Roles = AssetScope.Readers)]
     public class AssetController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -43,7 +43,7 @@ namespace HrPortal.Controllers
             if (id == null)
                 return NotFound();
 
-            var asset = await _context.Assets
+            var asset = await AssetScope.Assets(_context, User)
                 .AsNoTracking()
                 .Include(a => a.AssignedToEmployee)
                     .ThenInclude(e => e!.Department)
@@ -101,7 +101,7 @@ namespace HrPortal.Controllers
             bool? inUse,
             string? company)
         {
-            var query = _context.Assets
+            var query = AssetScope.Assets(_context, User)
                 .AsNoTracking()
                 .Include(a => a.AssignedToEmployee)
                 .AsQueryable();
@@ -190,7 +190,7 @@ namespace HrPortal.Controllers
 
             var total = narrowed.Count == 0
                 ? assets.Count
-                : await _context.Assets.CountAsync();
+                : await AssetScope.Assets(_context, User).CountAsync();
 
             var list = new ListDocument(
                 "Asset Register",
@@ -244,7 +244,7 @@ namespace HrPortal.Controllers
             if (id == null)
                 return NotFound();
 
-            var asset = await _context.Assets
+            var asset = await AssetScope.Assets(_context, User)
                 .AsNoTracking()
                 .Include(a => a.AssignedToEmployee)
                     .ThenInclude(e => e!.Department)
@@ -263,6 +263,7 @@ namespace HrPortal.Controllers
             return View(asset);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Create()
         {
             await LoadLookups();
@@ -291,6 +292,7 @@ namespace HrPortal.Controllers
                 ModelState.AddModelError("SerialNumber", $"Another asset ({holder}) already has this serial number.");
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(AssetCreateViewModel model)
@@ -336,6 +338,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -363,6 +366,7 @@ namespace HrPortal.Controllers
             });
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -421,6 +425,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -437,6 +442,7 @@ namespace HrPortal.Controllers
             return View(asset);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -489,7 +495,7 @@ namespace HrPortal.Controllers
 
         private async Task LoadLookups()
         {
-            var employees = await _context.Employees
+            var employees = await (AssetScope.CanChange(User) ? _context.Employees : _context.StaffHere)
                 .Where(e => e.IsActive)
                 .OrderBy(e => e.FirstName)
                 .ThenBy(e => e.LastName)
@@ -505,7 +511,7 @@ namespace HrPortal.Controllers
                 "Id",
                 "FullName");
 
-            ViewBag.Companies = await _context.Assets
+            ViewBag.Companies = await AssetScope.Assets(_context, User)
                 .Where(a => a.Company != null && a.Company != "")
                 .Select(a => a.Company!)
                 .Distinct()

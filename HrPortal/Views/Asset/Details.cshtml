@@ -133,9 +133,12 @@
                         <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> Maintenance
                         <span class="tab-count">@maintenance.Count</span>
                     </h2>
+                    @if (HrPortal.Security.AssetScope.CanChange(User))
+                    {
                     <a class="btn btn-sm btn-outline-secondary" asp-controller="AssetMaintenance" asp-action="Create" asp-route-assetId="@Model.Id">
                         <i class="fas fa-plus" aria-hidden="true"></i> Schedule maintenance
                     </a>
+                    }
                 </div>
 
                 @if (!maintenance.Any())
@@ -225,6 +228,8 @@
 
             </section>
 
+            @if (HrPortal.Security.AssetScope.CanChange(User))
+            {
             <section class="panel-card mb-3">
 
                 <h2 class="panel-head">
@@ -244,6 +249,7 @@
                 </div>
 
             </section>
+            }
 
             <section class="panel-card mb-3">
 

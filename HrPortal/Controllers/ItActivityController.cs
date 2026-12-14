@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HrPortal.Controllers
 {
-    [Authorize(Roles = Roles.AdminOnly)]
+    [Authorize(Roles = AssetScope.Readers)]
     public class ItActivityController : Controller
     {
         private const int PageSize = 10;
@@ -45,7 +45,7 @@ namespace HrPortal.Controllers
 
             var end = to ?? start.AddDays(6);
 
-            var query = _context.ItActivities
+            var query = AssetScope.Activities(_context, User)
                 .AsNoTracking()
                 .Include(a => a.RaisedByEmployee)
                 .Include(a => a.Asset)
@@ -67,25 +67,25 @@ namespace HrPortal.Controllers
             ViewBag.CategoryFilter = category;
             ViewBag.StatusFilter = status;
 
-            ViewBag.InPeriod = await _context.ItActivities
+            ViewBag.InPeriod = await AssetScope.Activities(_context, User)
                 .CountAsync(a => a.LoggedOn >= start && a.LoggedOn <= end);
 
-            ViewBag.Outstanding = await _context.ItActivities
+            ViewBag.Outstanding = await AssetScope.Activities(_context, User)
                 .CountAsync(a => a.Status != ItActivityStatus.Resolved);
 
-            ViewBag.HardwareInPeriod = await _context.ItActivities
+            ViewBag.HardwareInPeriod = await AssetScope.Activities(_context, User)
                 .CountAsync(a =>
                     a.LoggedOn >= start &&
                     a.LoggedOn <= end &&
                     a.Category == ItActivityCategory.Hardware);
 
-            ViewBag.NotableInPeriod = await _context.ItActivities
+            ViewBag.NotableInPeriod = await AssetScope.Activities(_context, User)
                 .CountAsync(a =>
                     a.LoggedOn >= start &&
                     a.LoggedOn <= end &&
                     a.IsNotable);
 
-            ViewBag.ByCategory = await _context.ItActivities
+            ViewBag.ByCategory = await AssetScope.Activities(_context, User)
                 .Where(a => a.LoggedOn >= start && a.LoggedOn <= end)
                 .GroupBy(a => a.Category)
                 .Select(g => new { Category = g.Key, Count = g.Count() })
@@ -95,6 +95,7 @@ namespace HrPortal.Controllers
             return View(activities);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Create()
         {
             await LoadLookups();
@@ -102,6 +103,7 @@ namespace HrPortal.Controllers
             return View(new ItActivityCreateViewModel());
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ItActivityCreateViewModel model)
@@ -152,6 +154,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -181,6 +184,7 @@ namespace HrPortal.Controllers
             });
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -235,6 +239,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Resolve(int id)
@@ -260,6 +265,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -277,6 +283,7 @@ namespace HrPortal.Controllers
             return View(activity);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]

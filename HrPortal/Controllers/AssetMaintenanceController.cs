@@ -1,4 +1,4 @@
-using HrPortal.DbContexts;
+﻿using HrPortal.DbContexts;
 using HrPortal.Entities;
 using HrPortal.Security;
 using HrPortal.Services;
@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HrPortal.Controllers
 {
-    [Authorize(Roles = Roles.AdminOnly)]
+    [Authorize(Roles = AssetScope.Readers)]
     public class AssetMaintenanceController : Controller
     {
         private const int PageSize = 10;
@@ -35,7 +35,7 @@ namespace HrPortal.Controllers
         {
             var today = DateTime.Today;
 
-            var query = _context.AssetMaintenances
+            var query = AssetScope.Maintenance(_context, User)
                 .AsNoTracking()
                 .Include(m => m.Asset).ThenInclude(a => a.AssignedToEmployee)
                 .Include(m => m.Vendor)
@@ -62,21 +62,21 @@ namespace HrPortal.Controllers
                 .ThenBy(m => m.ScheduledFor)
                 .ToPagedResultAsync(page, PageSize);
 
-            ViewBag.Overdue = await _context.AssetMaintenances
+            ViewBag.Overdue = await AssetScope.Maintenance(_context, User)
                 .CountAsync(m =>
                     m.Status == MaintenanceStatus.Scheduled &&
                     m.ScheduledFor < today);
 
-            ViewBag.DueSoon = await _context.AssetMaintenances
+            ViewBag.DueSoon = await AssetScope.Maintenance(_context, User)
                 .CountAsync(m =>
                     m.Status == MaintenanceStatus.Scheduled &&
                     m.ScheduledFor >= today &&
                     m.ScheduledFor <= today.AddDays(30));
 
-            ViewBag.Scheduled = await _context.AssetMaintenances
+            ViewBag.Scheduled = await AssetScope.Maintenance(_context, User)
                 .CountAsync(m => m.Status == MaintenanceStatus.Scheduled);
 
-            ViewBag.CompletedThisYear = await _context.AssetMaintenances
+            ViewBag.CompletedThisYear = await AssetScope.Maintenance(_context, User)
                 .CountAsync(m =>
                     m.Status == MaintenanceStatus.Completed &&
                     m.CompletedOn != null &&
@@ -92,6 +92,7 @@ namespace HrPortal.Controllers
             return View(records);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Create(int? assetId)
         {
             await LoadLookups();
@@ -111,6 +112,7 @@ namespace HrPortal.Controllers
             });
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -156,6 +158,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -189,6 +192,7 @@ namespace HrPortal.Controllers
             });
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -242,6 +246,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Complete(int id)
@@ -278,6 +283,7 @@ namespace HrPortal.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -295,6 +301,7 @@ namespace HrPortal.Controllers
             return View(record);
         }
 
+        [Authorize(Roles = Roles.AdminOnly)]
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -325,7 +332,7 @@ namespace HrPortal.Controllers
 
         private async Task LoadLookups()
         {
-            var assets = await _context.Assets
+            var assets = await AssetScope.Assets(_context, User)
                 .Include(a => a.AssignedToEmployee)
                 .OrderBy(a => a.DeviceModel)
                 .ToListAsync();
